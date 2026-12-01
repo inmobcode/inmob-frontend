@@ -33,7 +33,7 @@ const PROVIDERS: { id: OAuthProvider; label: string; icon: React.ReactNode }[] =
   ];
 
 /** The social sign-in buttons, one under the other: "Continuar con…" to sign in, "Registrarte con…" to sign up. */
-export function SocialButtons({ signUp = false }: { signUp?: boolean }) {
+export function SocialButtons({ signUp = false, plan }: { signUp?: boolean; plan?: string }) {
   const t = useTranslations("auth.social");
   return (
     <div className="grid gap-3">
@@ -41,7 +41,7 @@ export function SocialButtons({ signUp = false }: { signUp?: boolean }) {
         <button
           key={provider.id}
           type="button"
-          onClick={() => startOAuth(provider.id)}
+          onClick={() => startOAuth(provider.id, plan)}
           className="flex h-12 items-center justify-center gap-3 rounded-lg border border-[#cfd5cc] bg-white text-sm font-medium text-ink outline-none transition-colors hover:border-forest/40 hover:bg-mist/50 focus-visible:ring-2 focus-visible:ring-forest"
         >
           {provider.icon}

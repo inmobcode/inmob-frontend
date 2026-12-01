@@ -28,7 +28,7 @@ export interface Plan {
 // the message half-written.
 const PLAN_SHAPES = [
   { id: "trial", features: 4, amount: { value: 0, currency: "USD" } },
-  { id: "pro", features: 5, highlight: true, amount: { value: 29.99, currency: "USD" }, period: true },
+  { id: "pro", features: 6, highlight: true, amount: { value: 29.99, currency: "USD" }, period: true },
   { id: "enterprise", features: 4 },
 ] as const;
 

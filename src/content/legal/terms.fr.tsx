@@ -5,7 +5,7 @@ import {
 } from "@/components/legal/legal-document";
 import { LEGAL_ENTITY } from "@/lib/legal";
 
-const { name, taxId, address, jurisdiction, contactEmail } = LEGAL_ENTITY;
+const { jurisdiction, contactEmail } = LEGAL_ENTITY;
 
 const SUMMARY = [
   "Tivvu est un outil qui permet à votre agence de gérer ses biens, clients, offres et réservations, et de publier son propre site. Nous ne sommes pas partie aux transactions que vous concluez avec vos clients.",
@@ -26,8 +26,7 @@ const SECTIONS: LegalSection[] = [
           Les présentes Conditions générales (les « Conditions ») régissent
           l’accès à Tivvu et son utilisation, le logiciel de gestion pour
           agences immobilières disponible sur tivvu.app et ses sous-domaines (le
-          « Service »). Le Service est fourni par {name}, CUIT {taxId}, dont
-          l’adresse est {address} (« Tivvu », « nous »).
+          « Service »). Le Service est fourni par Tivvu (« nous »).
         </p>
         <p>
           Les Conditions forment, avec la{" "}
@@ -83,7 +82,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          En créant un compte, en vous connectant avec Google ou Apple, ou en
+          En créant un compte, en vous connectant avec Google ou en
           utilisant le Service, vous acceptez ces Conditions. Si vous n’êtes pas
           d’accord, n’utilisez pas le Service.
         </p>
@@ -287,15 +286,19 @@ const SECTIONS: LegalSection[] = [
         </p>
         <ul>
           <li>
-            Essai gratuit. Il dure 14 jours et donne un accès complet au Service,
-            à l’exception de l’outil de migration des données (import de biens),
-            qui n’est pas inclus. Il faut enregistrer une carte pour le
-            commencer ; rien n’est débité pendant l’essai. À la fin des 14 jours,
-            l’offre Pro commence automatiquement et sa première période est
-            facturée, sauf si l’Agence résilie avant la fin de l’essai. L’essai
-            gratuit n’est proposé qu’une fois par Agence et par carte ; si une
-            carte a déjà servi pour un autre essai, nous pouvons annuler le
-            nouveau sans facturation.
+            Essai gratuit. Il dure 14 jours et permet jusqu’à 2
+            utilisateurs et 20 biens. Il n’inclut pas les rapports,
+            les avis, les modèles, polices et blocs du site, ni
+            l’outil de migration des données (import de biens).
+            L’Agence peut passer à Pro avant la fin ; la première
+            période est alors facturée. Il faut enregistrer une
+            carte pour le commencer ; rien n’est débité pendant
+            l’essai. À la fin des 14 jours, l’offre Pro commence
+            automatiquement et sa première période est facturée,
+            sauf si l’Agence résilie avant la fin de l’essai.
+            L’essai gratuit n’est proposé qu’une fois par Agence et
+            par carte ; si une carte a déjà servi pour un autre
+            essai, nous pouvons annuler le nouveau sans facturation.
           </li>
           <li>
             Offre Pro. Elle est facturée d’avance chaque mois, au prix publié
@@ -500,11 +503,11 @@ const SECTIONS: LegalSection[] = [
     id: "terceros",
     title: "Services tiers",
     brief:
-      "Google, Apple et les calendriers externes sont régis par leurs propres conditions, et nous n’en répondons pas.",
+      "Google et les calendriers externes sont régis par leurs propres conditions, et nous n’en répondons pas.",
     content: (
       <p>
         Le Service s’intègre à des services tiers, comme la connexion avec
-        Google ou Apple, ou la synchronisation des calendriers de plateformes de
+        Google ou la synchronisation des calendriers de plateformes de
         location. Ces services sont régis par leurs propres conditions et
         politiques, et Tivvu ne répond ni de leur fonctionnement ni des
         modifications qu’ils apportent à leurs conditions.
@@ -683,7 +686,6 @@ const SECTIONS: LegalSection[] = [
       <p>
         Pour toute question sur ces Conditions, écrivez-nous à{" "}
         <LegalLink href={`mailto:${contactEmail}`}>{contactEmail}</LegalLink>.
-        Siège : {address}.
       </p>
     ),
   },

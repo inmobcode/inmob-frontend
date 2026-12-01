@@ -66,6 +66,16 @@ export function toPayload(draft: Draft): SiteSettings {
   };
 }
 
+/** What a plan without site design saves: layout, fonts and blocks are left as they are. */
+export function withoutDesign(site: SiteSettings): SiteSettings {
+  const rest = { ...site };
+  delete rest.template;
+  delete rest.templateMobile;
+  delete rest.fonts;
+  delete rest.sections;
+  return rest;
+}
+
 export function sameDraft(a: Draft, b: Draft) {
   return JSON.stringify(toPayload(a)) === JSON.stringify(toPayload(b));
 }

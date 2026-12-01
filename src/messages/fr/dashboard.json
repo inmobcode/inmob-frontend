@@ -154,7 +154,13 @@
         "paymentFailed": "Nous n’avons pas pu prélever votre abonnement",
         "paymentFailedBody": "Mettez à jour votre carte dans les Paramètres pour ne pas perdre l’accès.",
         "client": "Un client vous a été attribué",
-        "review": "{name} a laissé un avis {rating} étoiles"
+        "review": "{name} a laissé un avis {rating} étoiles",
+        "importFailed": "L’import automatique a échoué",
+        "importFailedBody": "Impossible de synchroniser le flux {source}. Vérifiez l’URL.",
+        "importPartial": "L’import automatique a rencontré des erreurs",
+        "importPartialBody": "{count} lignes du flux {source} n’ont pas été importées.",
+        "importHeld": "L’import attend votre accord",
+        "importHeldBody": "{count} biens ne sont plus dans le flux {source}. Nous ne les avons pas encore mis à la corbeille."
       }
     }
   }

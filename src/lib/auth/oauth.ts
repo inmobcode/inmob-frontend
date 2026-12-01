@@ -3,6 +3,7 @@ import { API_URL } from "@/lib/api/client";
 export type OAuthProvider = "google";
 
 const NEXT_KEY = "auth-next";
+const PENDING_KEY = "auth-pending";
 
 /**
  * Only same-site paths: anything else (`//evil.com`, `https://…`) falls back
@@ -21,22 +22,38 @@ export function readNext(fallbackSlug: string) {
 }
 
 /**
- * Social sign-in is a full redirect: the API talks to Google and sends
- * the person back to `/auth/callback`, with the session in the URL fragment.
- * (The endpoints `/api/auth/oauth/{provider}` are pending on the backend.)
+ * Social sign-in is a full redirect: the API talks to Google and sends the person
+ * back to `/auth/callback` with the session in the URL fragment, or to `/register`
+ * if they don't have an account yet. `plan` is the one already picked there.
  */
-export function startOAuth(provider: OAuthProvider) {
+export function startOAuth(provider: OAuthProvider, plan?: string) {
   // There's no logged-in agency yet to resolve a same-site fallback against,
   // so this only preserves a real `?next=` if the proxy bounced the person
   // here; consumeNext() resolves the final destination once we know who
   // they are.
   try {
+    window.sessionStorage.setItem(PENDING_KEY, "1");
     const next = new URLSearchParams(window.location.search).get("next");
     if (next) window.sessionStorage.setItem(NEXT_KEY, next);
   } catch {}
+  const query = plan ? `?${new URLSearchParams({ plan })}` : "";
   // External URL (the API), so a full navigation is intended.
   // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-  window.location.href = `${API_URL}/api/auth/oauth/${provider}`;
+  window.location.href = `${API_URL}/api/auth/oauth/${provider}${query}`;
+}
+
+/**
+ * Whether this tab is the one that went to sign in. A link carrying someone
+ * else's session in its fragment must not sign the visitor into that account.
+ */
+export function consumePendingOAuth() {
+  try {
+    const pending = window.sessionStorage.getItem(PENDING_KEY);
+    window.sessionStorage.removeItem(PENDING_KEY);
+    return pending !== null;
+  } catch {
+    return true;
+  }
 }
 
 export function consumeNext(fallbackSlug: string) {

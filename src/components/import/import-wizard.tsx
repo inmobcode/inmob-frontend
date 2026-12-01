@@ -23,6 +23,7 @@ import type { LooseTranslator } from "@/i18n/loose";
 import { genericGuide, platformGuide, routeGuide, type Guide, type GenericOrigin } from "@/lib/import-guides";
 
 import { DoneStep } from "./done-step";
+import { FeedList } from "./feed-list";
 import { NONE, type Origin, type Step } from "./import-shared";
 import { LeaveGuard } from "./leave-guard";
 import { MappingStep } from "./mapping-step";
@@ -52,6 +53,7 @@ export function ImportWizard() {
   const [mapping, setMapping] = useState<Record<string, string | null>>({});
   const [archiveMissing, setArchiveMissing] = useState(false);
   const [publish, setPublish] = useState(false);
+  const [keepSynced, setKeepSynced] = useState(false);
   const [preview, setPreview] = useState<ImportPreview | null>(null);
   const [result, setResult] = useState<ImportResult | null>(null);
   // What the finished import was run with, so the last screen doesn't change if a switch moves afterwards.
@@ -80,6 +82,7 @@ export function ImportWizard() {
       mapping: format === "table" ? mapping : undefined,
       archiveMissing,
       publish,
+      keepSynced: byUrl && keepSynced,
       ...overrides,
     };
   }
@@ -96,6 +99,7 @@ export function ImportWizard() {
       setPublishedRun(Boolean(input.publish));
       setStep("done");
       queryClient.invalidateQueries({ queryKey: ["properties"] });
+      queryClient.invalidateQueries({ queryKey: ["imports", "feeds"] });
     },
     onError: (err) => toast.error(err instanceof ApiError ? err.message : t("wizard.importFailed")),
   });
@@ -166,6 +170,7 @@ export function ImportWizard() {
     setResult(null);
     setArchiveMissing(false);
     setPublish(false);
+    setKeepSynced(false);
     chooseOrigin(null);
   }
 
@@ -198,7 +203,12 @@ export function ImportWizard() {
         <h1 className="sr-only">{t("wizard.title")}</h1>
       </div>
 
-      {step === "source" && !guide && <PlatformPicker onPick={chooseOrigin} />}
+      {step === "source" && !guide && (
+        <>
+          <FeedList />
+          <PlatformPicker onPick={chooseOrigin} />
+        </>
+      )}
 
       {step === "source" && guide && (
         <SourceStep
@@ -239,6 +249,10 @@ export function ImportWizard() {
           originName={originName}
           publish={publish}
           onPublish={setPublish}
+          // Syncing needs a URL to read again, and references to know which property is which.
+          canSync={byUrl && preview.rows.some((row) => row.externalId)}
+          keepSynced={keepSynced}
+          onKeepSynced={setKeepSynced}
           archiveMissing={archiveMissing}
           onArchiveMissing={changeArchiveMissing}
           refreshing={previewMutation.isPending}

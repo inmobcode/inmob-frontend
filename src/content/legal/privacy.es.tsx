@@ -6,7 +6,7 @@ import {
 import { LegalTable } from "@/components/legal/legal-table";
 import { LEGAL_ENTITY } from "@/lib/legal";
 
-const { name, taxId, address, privacyEmail } = LEGAL_ENTITY;
+const { privacyEmail } = LEGAL_ENTITY;
 
 const SUMMARY = [
   "Usamos tus datos para darte el servicio, cobrarlo, mantenerlo seguro y avisarte lo importante. No vendemos datos ni mostramos publicidad.",
@@ -26,8 +26,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          Esta Política explica cómo trata datos personales {name}, CUIT {taxId}
-          , con domicilio en {address} («Tivvu», «nosotros»), cuando usás
+          Esta Política explica cómo trata datos personales Tivvu («nosotros») cuando usás
           tivvu.app, sus subdominios y los sitios de agencias publicados con
           Tivvu. Se aplica conforme a la Ley 25.326 de Protección de los Datos
           Personales, su Decreto reglamentario 1558/2001 y las normas de la
@@ -73,8 +72,8 @@ const SECTIONS: LegalSection[] = [
             que pertenecés.
           </li>
           <li>
-            <strong>Ingreso con Google o Apple:</strong> si lo elegís, recibimos
-            de ese proveedor tu nombre, tu email y un identificador de cuenta.
+            <strong>Ingreso con Google:</strong> si lo elegís, recibimos
+            de Google tu nombre, tu email y un identificador de cuenta.
             No recibimos tu contraseña.
           </li>
           <li>
@@ -227,7 +226,7 @@ const SECTIONS: LegalSection[] = [
               "Proveedores de alojamiento de la aplicación web",
               "Sirven las páginas y reciben los datos técnicos de cada visita (dirección IP, navegador).",
             ],
-            ["Google y Apple", "Solo si elegís ingresar con su cuenta."],
+            ["Google", "Solo si elegís ingresar con tu cuenta de Google."],
           ]}
         />
         <p>
@@ -374,7 +373,7 @@ const SECTIONS: LegalSection[] = [
               "La cookie del menú, hasta 1 año; el resto, hasta que lo borres de tu navegador.",
             ],
             [
-              "Ingreso con Google o Apple",
+              "Ingreso con Google",
               "Durante el inicio de sesión guardamos en la pestaña la página a la que volver.",
               "Se borra al terminar.",
             ],
@@ -478,8 +477,7 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>
           Por cualquier consulta sobre privacidad escribinos a{" "}
-          <LegalLink href={`mailto:${privacyEmail}`}>{privacyEmail}</LegalLink>{" "}
-          o por correo a {address}.
+          <LegalLink href={`mailto:${privacyEmail}`}>{privacyEmail}</LegalLink>.
         </p>
         <p className="border-l-2 border-line pl-4 text-sm text-quiet">
           LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de

@@ -4,6 +4,7 @@ import { Check, ImagePlus, LoaderCircle, Monitor, Smartphone, Trash2 } from "luc
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
+import { UpgradeNotice } from "@/components/billing/upgrade";
 import { BlocksEditor } from "@/components/portal-editor/blocks-editor";
 import { MosaicPicker } from "@/components/portal-editor/mosaic-picker";
 import type { Viewport } from "@/components/portal-editor/site-preview";
@@ -164,14 +165,18 @@ export function DesignPanel({
   set,
   viewport,
   onViewportChange,
+  locked = false,
 }: {
   draft: Draft;
   set: SetDraft;
+  /** The plan keeps the basic layout and fonts: their choices show but can't be changed. */
+  locked?: boolean;
   /** Which screen the layout choice applies to; it also drives the preview. */
   viewport: Viewport;
   onViewportChange: (viewport: Viewport) => void;
 }) {
   const t = useTranslations("portalEditor");
+  const tUpgrade = useTranslations("billing.upgrade");
   const customColor = !ACCENT_PRESETS.some(
     (preset) => preset.value.toLowerCase() === draft.accent.toLowerCase(),
   );
@@ -187,6 +192,9 @@ export function DesignPanel({
 
   return (
     <>
+      {locked && <UpgradeNotice title={tUpgrade("design.title")} text={tUpgrade("design.text")} />}
+
+      <fieldset disabled={locked} className={cn("min-w-0", locked && "opacity-50")}>
       <Group
         title={t("design.title")}
         description={t("design.description")}
@@ -268,6 +276,7 @@ export function DesignPanel({
         </div>
         {shown && <p className="text-sm text-muted-foreground">{t(`templates.${shown}.description`)}</p>}
       </Group>
+      </fieldset>
 
       <Group
         title={t("color.title")}
@@ -355,6 +364,7 @@ export function DesignPanel({
         </div>
       </Group>
 
+      <fieldset disabled={locked} className={cn("min-w-0", locked && "opacity-50")}>
       <Group title={t("fontsTitle")}>
         <div
           role="radiogroup"
@@ -398,6 +408,7 @@ export function DesignPanel({
           })}
         </div>
       </Group>
+      </fieldset>
     </>
   );
 }

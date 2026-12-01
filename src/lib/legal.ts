@@ -1,17 +1,9 @@
-/**
- * Datos de la empresa que aparecen en los Términos y en la Política de
- * privacidad. Los valores entre corchetes están pendientes: completarlos antes
- * de publicar (la Ley 25.326, art. 6, pide identificar al responsable y su
- * domicilio).
- */
+/** Datos de contacto y jurisdicción que aparecen en los documentos legales. */
 export const LEGAL_ENTITY = {
-  name: "[Razón social]",
-  taxId: "[CUIT]",
-  address: "[Domicilio legal]",
-  jurisdiction: "[Ciudad Autónoma de Buenos Aires]",
+  jurisdiction: "Ciudad Autónoma de Buenos Aires",
   contactEmail: "hola@tivvu.app",
   privacyEmail: "privacidad@tivvu.app",
 } as const;
 
 /** Fecha (ISO) desde la que rige la versión publicada de ambos documentos; cada idioma la escribe a su modo. */
-export const LEGAL_UPDATED_AT = "2026-10-25";
+export const LEGAL_UPDATED_AT = "2026-12-01";

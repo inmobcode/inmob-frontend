@@ -6,7 +6,7 @@ import {
 import { LegalTable } from "@/components/legal/legal-table";
 import { LEGAL_ENTITY } from "@/lib/legal";
 
-const { name, taxId, address, privacyEmail } = LEGAL_ENTITY;
+const { privacyEmail } = LEGAL_ENTITY;
 
 const SUMMARY = [
   "Vaše podatke koristimo da bismo vam pružili uslugu, naplatili je, održali je sigurnom i obavijestili vas o važnome. Ne prodajemo podatke i ne prikazujemo oglase.",
@@ -26,8 +26,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          Ova Pravila objašnjavaju kako {name}, CUIT {taxId}, sa sjedištem na
-          adresi {address} (»Tivvu«, »mi«), obrađuje osobne podatke kad
+          Ova Pravila objašnjavaju kako Tivvu (»mi«) obrađuje osobne podatke kad
           koristite tivvu.app, njegove poddomene i stranice agencija objavljene
           putem Tivva. Primjenjuju se u skladu s argentinskim Zakonom 25.326 o
           zaštiti osobnih podataka, njegovom provedbenom Uredbom 1558/2001 i
@@ -71,8 +70,8 @@ const SECTIONS: LegalSection[] = [
             pripadate.
           </li>
           <li>
-            <strong>Prijava putem Googlea ili Applea:</strong> ako je odaberete,
-            od tog pružatelja primamo vaše ime, e-poštu i identifikator računa.
+            <strong>Prijava putem Googlea:</strong> ako je odaberete,
+            od Googlea primamo vaše ime, e-poštu i identifikator računa.
             Vašu lozinku ne primamo.
           </li>
           <li>
@@ -216,7 +215,7 @@ const SECTIONS: LegalSection[] = [
               "Pružatelji hostinga web-aplikacije",
               "Poslužuju stranice i primaju tehničke podatke svakog posjeta (IP adresa, preglednik).",
             ],
-            ["Google i Apple", "Samo ako se odlučite prijaviti njihovim računom."],
+            ["Google", "Samo ako se odlučite prijaviti svojim Google računom."],
           ]}
         />
         <p>
@@ -360,7 +359,7 @@ const SECTIONS: LegalSection[] = [
               "Kolačić izbornika do 1 godine; ostalo dok ga ne izbrišete iz preglednika.",
             ],
             [
-              "Prijava putem Googlea ili Applea",
+              "Prijava putem Googlea",
               "Tijekom prijave u kartici pohranjujemo stranicu na koju se treba vratiti.",
               "Briše se po završetku.",
             ],
@@ -462,8 +461,7 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>
           Za sva pitanja o privatnosti pišite nam na{" "}
-          <LegalLink href={`mailto:${privacyEmail}`}>{privacyEmail}</LegalLink>{" "}
-          ili poštom na adresu {address}.
+          <LegalLink href={`mailto:${privacyEmail}`}>{privacyEmail}</LegalLink>.
         </p>
         <p className="border-l-2 border-line pl-4 text-sm text-quiet">
           AGENCIJA ZA PRISTUP JAVNIM INFORMACIJAMA, kao nadzorno tijelo za Zakon

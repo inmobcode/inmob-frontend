@@ -6,7 +6,7 @@ import {
 import { LegalTable } from "@/components/legal/legal-table";
 import { LEGAL_ENTITY } from "@/lib/legal";
 
-const { name, taxId, address, privacyEmail } = LEGAL_ENTITY;
+const { privacyEmail } = LEGAL_ENTITY;
 
 const SUMMARY = [
   "We use your data to provide the service, bill for it, keep it secure and tell you what matters. We don't sell data or show ads.",
@@ -26,8 +26,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          This Policy explains how {name}, tax ID (CUIT) {taxId}, with its
-          address at {address} (“Tivvu”, “we”, “us”), processes personal data
+          This Policy explains how Tivvu (“we”, “us”) processes personal data
           when you use tivvu.app, its subdomains and the agency websites
           published with Tivvu. It applies in accordance with Argentine Law
           25,326 on the Protection of Personal Data, its Regulatory Decree
@@ -73,9 +72,8 @@ const SECTIONS: LegalSection[] = [
             you belong to.
           </li>
           <li>
-            <strong>Sign-in with Google or Apple:</strong> if you choose it, we
-            receive your name, your email and an account identifier from that
-            provider. We do not receive your password.
+            <strong>Sign-in with Google:</strong> if you choose it, we
+            receive your name, your email and an account identifier from Google. We do not receive your password.
           </li>
           <li>
             <strong>Agency:</strong> name, contact details, logo, website
@@ -219,7 +217,7 @@ const SECTIONS: LegalSection[] = [
               "Web application hosting providers",
               "They serve the pages and receive the technical data of each visit (IP address, browser).",
             ],
-            ["Google and Apple", "Only if you choose to sign in with their account."],
+            ["Google", "Only if you choose to sign in with your Google account."],
           ]}
         />
         <p>
@@ -361,7 +359,7 @@ const SECTIONS: LegalSection[] = [
               "The menu cookie, up to 1 year; the rest, until you clear it from your browser.",
             ],
             [
-              "Sign-in with Google or Apple",
+              "Sign-in with Google",
               "During sign-in we store in the tab the page to return to.",
               "Deleted when finished.",
             ],
@@ -465,8 +463,7 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>
           For any privacy questions, write to us at{" "}
-          <LegalLink href={`mailto:${privacyEmail}`}>{privacyEmail}</LegalLink>{" "}
-          or by post to {address}.
+          <LegalLink href={`mailto:${privacyEmail}`}>{privacyEmail}</LegalLink>.
         </p>
         <p className="border-l-2 border-line pl-4 text-sm text-quiet">
           THE AGENCY FOR ACCESS TO PUBLIC INFORMATION, as the Supervisory Body of

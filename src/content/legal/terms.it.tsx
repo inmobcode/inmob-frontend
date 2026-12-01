@@ -5,7 +5,7 @@ import {
 } from "@/components/legal/legal-document";
 import { LEGAL_ENTITY } from "@/lib/legal";
 
-const { name, taxId, address, jurisdiction, contactEmail } = LEGAL_ENTITY;
+const { jurisdiction, contactEmail } = LEGAL_ENTITY;
 
 const SUMMARY = [
   "Tivvu è uno strumento con cui la tua agenzia gestisce immobili, clienti, offerte e prenotazioni, e pubblica il proprio sito. Non siamo parte delle operazioni che concludi con i tuoi clienti.",
@@ -26,8 +26,7 @@ const SECTIONS: LegalSection[] = [
           I presenti Termini e condizioni (i «Termini») regolano l’accesso e
           l’uso di Tivvu, il gestionale per agenzie immobiliari disponibile su
           tivvu.app e sui suoi sottodomini (il «Servizio»). Il Servizio è
-          fornito da {name}, CUIT {taxId}, con sede in {address} («Tivvu»,
-          «noi»).
+          fornito da Tivvu («noi»).
         </p>
         <p>
           I Termini costituiscono, insieme all’
@@ -82,7 +81,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          Creando un account, accedendo con Google o Apple o usando il Servizio,
+          Creando un account, accedendo con Google o usando il Servizio,
           accetti questi Termini. Se non sei d’accordo, non usare il Servizio.
         </p>
         <p>
@@ -283,15 +282,20 @@ const SECTIONS: LegalSection[] = [
         </p>
         <ul>
           <li>
-            Prova gratuita. Dura 14 giorni e dà accesso completo al Servizio,
-            tranne lo strumento di migrazione dei dati (importazione di
-            immobili), che non è incluso. Per iniziarla occorre inserire una
-            carta; durante la prova non viene addebitato nulla. Allo scadere dei
-            14 giorni il piano Pro parte automaticamente e ne viene addebitato il
-            primo periodo, salvo che l’Agenzia disdica prima della fine della
-            prova. La prova gratuita è offerta una sola volta per Agenzia e per
-            carta; se una carta è già stata usata per un’altra prova, possiamo
-            annullare la nuova senza addebito.
+            Prova gratuita. Dura 14 giorni e consente fino a 2
+            utenti e 20 immobili. Non include i report, le
+            recensioni, i modelli, i font e i blocchi del sito, né
+            lo strumento di migrazione dei dati (importazione di
+            immobili). L’Agenzia può passare a Pro prima della
+            scadenza, e in quel momento viene addebitato il primo
+            periodo. Per iniziarla occorre inserire una carta;
+            durante la prova non viene addebitato nulla. Allo
+            scadere dei 14 giorni il piano Pro parte automaticamente
+            e ne viene addebitato il primo periodo, salvo che
+            l’Agenzia disdica prima della fine della prova. La prova
+            gratuita è offerta una sola volta per Agenzia e per
+            carta; se una carta è già stata usata per un’altra
+            prova, possiamo annullare la nuova senza addebito.
           </li>
           <li>
             Piano Pro. Si fattura in anticipo su base mensile, al prezzo
@@ -494,11 +498,11 @@ const SECTIONS: LegalSection[] = [
     id: "terceros",
     title: "Servizi di terzi",
     brief:
-      "Google, Apple e i calendari esterni sono regolati dalle proprie condizioni, e non rispondiamo per essi.",
+      "Google e i calendari esterni sono regolati dalle proprie condizioni, e non rispondiamo per essi.",
     content: (
       <p>
-        Il Servizio si integra con servizi di terzi, come l’accesso con Google o
-        Apple o la sincronizzazione dei calendari delle piattaforme di affitto.
+        Il Servizio si integra con servizi di terzi, come l’accesso con Google
+        o la sincronizzazione dei calendari delle piattaforme di affitto.
         Tali servizi sono regolati dai propri termini e politiche, e Tivvu non
         risponde del loro funzionamento né delle modifiche che apportano alle
         loro condizioni.
@@ -675,7 +679,6 @@ const SECTIONS: LegalSection[] = [
       <p>
         Per qualsiasi domanda su questi Termini scrivici a{" "}
         <LegalLink href={`mailto:${contactEmail}`}>{contactEmail}</LegalLink>.
-        Sede legale: {address}.
       </p>
     ),
   },

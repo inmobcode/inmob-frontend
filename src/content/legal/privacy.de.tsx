@@ -6,7 +6,7 @@ import {
 import { LegalTable } from "@/components/legal/legal-table";
 import { LEGAL_ENTITY } from "@/lib/legal";
 
-const { name, taxId, address, privacyEmail } = LEGAL_ENTITY;
+const { privacyEmail } = LEGAL_ENTITY;
 
 const SUMMARY = [
   "Wir nutzen Ihre Daten, um den Dienst zu erbringen, abzurechnen, sicher zu halten und Sie über Wichtiges zu informieren. Wir verkaufen keine Daten und zeigen keine Werbung.",
@@ -26,8 +26,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          Diese Erklärung beschreibt, wie {name}, Steuernummer (CUIT) {taxId},
-          mit Sitz in {address} („Tivvu“, „wir“), personenbezogene Daten
+          Diese Erklärung beschreibt, wie Tivvu („wir“) personenbezogene Daten
           verarbeitet, wenn Sie tivvu.app, seine Subdomains und die mit Tivvu
           veröffentlichten Agentur-Websites nutzen. Sie gilt nach dem
           argentinischen Gesetz 25.326 zum Schutz personenbezogener Daten, seiner
@@ -74,8 +73,8 @@ const SECTIONS: LegalSection[] = [
             zu der Sie gehören.
           </li>
           <li>
-            <strong>Anmeldung mit Google oder Apple:</strong> Wenn Sie dies
-            wählen, erhalten wir von diesem Anbieter Ihren Namen, Ihre E-Mail und
+            <strong>Anmeldung mit Google:</strong> Wenn Sie dies
+            wählen, erhalten wir von Google Ihren Namen, Ihre E-Mail und
             eine Kontokennung. Ihr Passwort erhalten wir nicht.
           </li>
           <li>
@@ -230,7 +229,7 @@ const SECTIONS: LegalSection[] = [
               "Hosting-Anbieter der Webanwendung",
               "Sie liefern die Seiten aus und erhalten die technischen Daten jedes Besuchs (IP-Adresse, Browser).",
             ],
-            ["Google und Apple", "Nur wenn Sie sich mit deren Konto anmelden."],
+            ["Google", "Nur wenn Sie sich mit Ihrem Google-Konto anmelden."],
           ]}
         />
         <p>
@@ -378,7 +377,7 @@ const SECTIONS: LegalSection[] = [
               "Das Menü-Cookie bis zu 1 Jahr; der Rest, bis Sie es in Ihrem Browser löschen.",
             ],
             [
-              "Anmeldung mit Google oder Apple",
+              "Anmeldung mit Google",
               "Während der Anmeldung speichern wir im Tab die Seite, zu der Sie zurückkehren.",
               "Wird danach gelöscht.",
             ],
@@ -484,8 +483,7 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>
           Bei Fragen zum Datenschutz schreiben Sie uns an{" "}
-          <LegalLink href={`mailto:${privacyEmail}`}>{privacyEmail}</LegalLink>{" "}
-          oder per Post an {address}.
+          <LegalLink href={`mailto:${privacyEmail}`}>{privacyEmail}</LegalLink>.
         </p>
         <p className="border-l-2 border-line pl-4 text-sm text-quiet">
           DIE AGENTUR FÜR DEN ZUGANG ZU ÖFFENTLICHEN INFORMATIONEN ist als

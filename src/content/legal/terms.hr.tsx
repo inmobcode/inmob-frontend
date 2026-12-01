@@ -5,7 +5,7 @@ import {
 } from "@/components/legal/legal-document";
 import { LEGAL_ENTITY } from "@/lib/legal";
 
-const { name, taxId, address, jurisdiction, contactEmail } = LEGAL_ENTITY;
+const { jurisdiction, contactEmail } = LEGAL_ENTITY;
 
 const SUMMARY = [
   "Tivvu je alat kojim vaša agencija upravlja nekretninama, klijentima, ponudama i rezervacijama te objavljuje vlastitu web-stranicu. Nismo strana u poslovima koje sklapate sa svojim klijentima.",
@@ -25,8 +25,7 @@ const SECTIONS: LegalSection[] = [
         <p>
           Ovi Uvjeti korištenja (»Uvjeti«) uređuju pristup i korištenje Tivva,
           sustava za upravljanje agencijama za nekretnine dostupnog na tivvu.app
-          i njegovim poddomenama (»Usluga«). Uslugu pruža {name}, CUIT {taxId},
-          sa sjedištem na adresi {address} (»Tivvu«, »mi«).
+          i njegovim poddomenama (»Usluga«). Uslugu pruža Tivvu (»mi«).
         </p>
         <p>
           Uvjeti zajedno s{" "}
@@ -80,7 +79,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          Otvaranjem računa, prijavom putem Googlea ili Applea ili korištenjem
+          Otvaranjem računa, prijavom putem Googlea ili korištenjem
           Usluge prihvaćate ove Uvjete. Ako se ne slažete, nemojte koristiti
           Uslugu.
         </p>
@@ -277,15 +276,19 @@ const SECTIONS: LegalSection[] = [
         </p>
         <ul>
           <li>
-            Besplatno probno razdoblje. Traje 14 dana i omogućuje puni pristup
-            Usluzi, osim alata za migraciju podataka (uvoz nekretnina), koji
-            nije uključen. Za početak je potrebno unijeti karticu; tijekom
-            probnog razdoblja ništa se ne naplaćuje. Kada istekne 14 dana, paket
-            Pro počinje automatski i naplaćuje se njegovo prvo razdoblje, osim
-            ako Agencija otkaže prije kraja probnog razdoblja. Besplatno probno
-            razdoblje nudi se jednom po Agenciji i po kartici; ako je kartica
-            već korištena za drugo probno razdoblje, novo možemo otkazati bez
-            naplate.
+            Besplatno probno razdoblje. Traje 14 dana i omogućuje do
+            2 korisnika i 20 nekretnina. Ne uključuje izvještaje,
+            recenzije, predloške, fontove i blokove stranice ni alat
+            za migraciju podataka (uvoz nekretnina). Agencija može
+            prijeći na Pro prije isteka, a prvo se razdoblje tada
+            naplaćuje. Za početak je potrebno unijeti karticu;
+            tijekom probnog razdoblja ništa se ne naplaćuje. Kada
+            istekne 14 dana, paket Pro počinje automatski i
+            naplaćuje se njegovo prvo razdoblje, osim ako Agencija
+            otkaže prije kraja probnog razdoblja. Besplatno probno
+            razdoblje nudi se jednom po Agenciji i po kartici; ako
+            je kartica već korištena za drugo probno razdoblje, novo
+            možemo otkazati bez naplate.
           </li>
           <li>
             Paket Pro. Naplaćuje se unaprijed na mjesečnoj osnovi, po cijeni
@@ -482,11 +485,11 @@ const SECTIONS: LegalSection[] = [
     id: "terceros",
     title: "Usluge trećih strana",
     brief:
-      "Google, Apple i vanjski kalendari podliježu vlastitim uvjetima i za njih ne odgovaramo.",
+      "Google i vanjski kalendari podliježu vlastitim uvjetima i za njih ne odgovaramo.",
     content: (
       <p>
         Usluga je povezana s uslugama trećih strana, kao što su prijava putem
-        Googlea ili Applea ili sinkronizacija kalendara s platformi za najam. Te
+        Googlea ili sinkronizacija kalendara s platformi za najam. Te
         usluge podliježu vlastitim uvjetima i pravilima, a Tivvu ne odgovara za
         njihov rad ni za promjene njihovih uvjeta.
       </p>
@@ -655,7 +658,6 @@ const SECTIONS: LegalSection[] = [
       <p>
         Za sva pitanja o ovim Uvjetima pišite nam na{" "}
         <LegalLink href={`mailto:${contactEmail}`}>{contactEmail}</LegalLink>.
-        Sjedište: {address}.
       </p>
     ),
   },

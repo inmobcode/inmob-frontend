@@ -4,7 +4,7 @@
       "trial": {
         "name": "Free trial",
         "price": "14 jours gratuits",
-        "description": "Accès complet à Tivvu pendant deux semaines, sans l’outil de migration des données.",
+        "description": "14 jours avec jusqu’à 2 utilisateurs et 20 biens. Sans rapports, avis, design avancé du site ni migration de données.",
         "then": "Ensuite, l’offre Pro commence (29,99 USD/mois).",
         "unavailable": "Vous avez déjà utilisé l’essai gratuit."
       },
@@ -60,6 +60,39 @@
       "trialEnds": "L’essai gratuit se termine le {date} et l’offre Pro commence alors.",
       "manage": "Gérer l’abonnement",
       "failed": "Impossible d’ouvrir le portail de facturation."
+    },
+    "upgrade": {
+      "button": "Passer à Pro",
+      "confirmTitle": "Passer à Pro maintenant ?",
+      "confirmText": "L’essai gratuit se termine maintenant et votre carte est débitée de 29,99 USD par mois.",
+      "confirm": "Passer à Pro et payer",
+      "done": "Vous êtes passé à Pro.",
+      "failed": "Impossible de passer à Pro. Réessayez dans quelques minutes.",
+      "askOwner": "Demandez au propriétaire de l’agence de passer à Pro.",
+      "reports": {
+        "title": "Les rapports font partie de Pro",
+        "text": "Revenus, occupation, conversion et résultats de l’équipe."
+      },
+      "reviews": {
+        "title": "Les avis font partie de Pro",
+        "text": "Demandez des avis à vos hôtes et publiez-les sur votre site."
+      },
+      "design": {
+        "title": "Les modèles et polices font partie de Pro",
+        "text": "Pendant l’essai gratuit, votre site utilise le design de base. Vous pouvez changer la couleur, la couverture et les informations de l’agence."
+      },
+      "blocks": {
+        "title": "Les blocs font partie de Pro",
+        "text": "Ajoutez destinations, promotions, biens à la une et avis à la page d’accueil de votre site."
+      },
+      "users": {
+        "usage": "{used} utilisateurs sur {limit} dans l’essai gratuit.",
+        "full": "Vous avez atteint la limite."
+      },
+      "properties": {
+        "usage": "{used} biens sur {limit} dans l’essai gratuit.",
+        "full": "Vous avez atteint la limite."
+      }
     }
   }
 }

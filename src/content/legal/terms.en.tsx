@@ -5,7 +5,7 @@ import {
 } from "@/components/legal/legal-document";
 import { LEGAL_ENTITY } from "@/lib/legal";
 
-const { name, taxId, address, jurisdiction, contactEmail } = LEGAL_ENTITY;
+const { jurisdiction, contactEmail } = LEGAL_ENTITY;
 
 const SUMMARY = [
   "Tivvu is a tool for your agency to manage properties, clients, offers and bookings, and to publish its own website. We are not a party to the deals you make with your clients.",
@@ -26,8 +26,7 @@ const SECTIONS: LegalSection[] = [
           These Terms and Conditions (the “Terms”) govern access to and use of
           Tivvu, the management system for real estate agencies available at
           tivvu.app and its subdomains (the “Service”). The Service is provided
-          by {name}, tax ID (CUIT) {taxId}, with its address at {address}{" "}
-          (“Tivvu”, “we”, “us”).
+          by Tivvu (“we”, “us”).
         </p>
         <p>
           The Terms, together with the{" "}
@@ -82,7 +81,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          By creating an account, signing in with Google or Apple, or using the
+          By creating an account, signing in with Google or using the
           Service, you accept these Terms. If you do not agree, do not use the
           Service.
         </p>
@@ -286,14 +285,18 @@ const SECTIONS: LegalSection[] = [
         </p>
         <ul>
           <li>
-            Free trial. It lasts 14 days and gives full access to the Service,
-            except the data migration tool (property import), which is not
-            included. A card must be added to start it; nothing is charged
-            during the trial. When the 14 days end, the Pro plan starts
-            automatically and its first period is charged, unless the Agency
-            cancels before the trial ends. The free trial is offered once per
-            Agency and per card; if a card has already been used for another
-            trial, we may cancel the new one without charge.
+            Free trial. It lasts 14 days and allows up to 2 users
+            and 20 properties. It does not include reports, reviews,
+            the site’s layouts, typefaces and blocks, or the data
+            migration tool (property import). The Agency may upgrade
+            to Pro before it ends, and the first period is charged
+            at that moment. A card must be added to start it;
+            nothing is charged during the trial. When the 14 days
+            end, the Pro plan starts automatically and its first
+            period is charged, unless the Agency cancels before the
+            trial ends. The free trial is offered once per Agency
+            and per card; if a card has already been used for
+            another trial, we may cancel the new one without charge.
           </li>
           <li>
             Pro plan. It is billed in advance on a monthly basis, at the price
@@ -489,11 +492,11 @@ const SECTIONS: LegalSection[] = [
     id: "terceros",
     title: "Third-party services",
     brief:
-      "Google, Apple and external calendars are governed by their own terms, and we are not responsible for them.",
+      "Google and external calendars are governed by their own terms, and we are not responsible for them.",
     content: (
       <p>
         The Service integrates with third-party services, such as signing in
-        with Google or Apple, or syncing calendars from rental platforms. Those
+        with Google or syncing calendars from rental platforms. Those
         services are governed by their own terms and policies, and Tivvu is not
         responsible for how they work or for changes they make to their terms.
       </p>
@@ -666,7 +669,6 @@ const SECTIONS: LegalSection[] = [
       <p>
         For any questions about these Terms, write to us at{" "}
         <LegalLink href={`mailto:${contactEmail}`}>{contactEmail}</LegalLink>.
-        Registered address: {address}.
       </p>
     ),
   },

@@ -5,7 +5,7 @@ import {
 } from "@/components/legal/legal-document";
 import { LEGAL_ENTITY } from "@/lib/legal";
 
-const { name, taxId, address, jurisdiction, contactEmail } = LEGAL_ENTITY;
+const { jurisdiction, contactEmail } = LEGAL_ENTITY;
 
 const SUMMARY = [
   "Tivvu es una herramienta para que tu agencia gestione propiedades, clientes, ofertas y reservas, y publique su propio sitio. No somos parte de las operaciones que hagas con tus clientes.",
@@ -26,8 +26,7 @@ const SECTIONS: LegalSection[] = [
           Estos Términos y condiciones (los «Términos») regulan el acceso y el
           uso de Tivvu, el sistema de gestión para agencias inmobiliarias
           disponible en tivvu.app y sus subdominios (el «Servicio»). El Servicio
-          es prestado por {name}, CUIT {taxId}, con domicilio en {address}{" "}
-          («Tivvu», «nosotros»).
+          es prestado por Tivvu («nosotros»).
         </p>
         <p>
           Los Términos forman, junto con la{" "}
@@ -82,7 +81,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          Al crear una cuenta, ingresar con Google o Apple, o usar el Servicio,
+          Al crear una cuenta, ingresar con Google o usar el Servicio,
           aceptás estos Términos. Si no estás de acuerdo, no uses el Servicio.
         </p>
         <p>
@@ -289,14 +288,19 @@ const SECTIONS: LegalSection[] = [
         </p>
         <ul>
           <li>
-            Prueba gratis. Dura 14 días y da acceso completo al Servicio, salvo
-            la herramienta de migración de datos (importación de propiedades),
-            que no está incluida. Para empezarla hay que cargar una tarjeta; no
-            se cobra nada durante la prueba. Al terminar los 14 días empieza
-            automáticamente el plan Pro y se cobra su primer período, salvo que
-            la Agencia cancele antes de que la prueba termine. La prueba gratis
-            se ofrece una sola vez por Agencia y por tarjeta; si una tarjeta ya
-            se usó en otra prueba, podemos cancelarla sin cobro.
+            Prueba gratis. Dura 14 días y permite hasta 2 usuarios y
+            20 propiedades. No incluye los reportes, las reseñas,
+            las plantillas, tipografías y bloques del sitio, ni la
+            herramienta de migración de datos (importación de
+            propiedades). La Agencia puede pasar a Pro antes de que
+            termine, y en ese momento se cobra el primer período.
+            Para empezarla hay que cargar una tarjeta; no se cobra
+            nada durante la prueba. Al terminar los 14 días empieza
+            automáticamente el plan Pro y se cobra su primer
+            período, salvo que la Agencia cancele antes de que la
+            prueba termine. La prueba gratis se ofrece una sola vez
+            por Agencia y por tarjeta; si una tarjeta ya se usó en
+            otra prueba, podemos cancelarla sin cobro.
           </li>
           <li>
             Plan Pro. Se factura por adelantado en forma mensual, al precio
@@ -497,11 +501,11 @@ const SECTIONS: LegalSection[] = [
     id: "terceros",
     title: "Servicios de terceros",
     brief:
-      "Google, Apple y los calendarios externos se rigen por sus propias condiciones, y no respondemos por ellos.",
+      "Google y los calendarios externos se rigen por sus propias condiciones, y no respondemos por ellos.",
     content: (
       <p>
         El Servicio se integra con servicios de terceros, como el inicio de
-        sesión con Google o Apple, o la sincronización de calendarios de
+        sesión con Google o la sincronización de calendarios de
         plataformas de alquiler. Esos servicios se rigen por sus propios
         términos y políticas, y Tivvu no responde por su funcionamiento ni por
         cambios que hagan en sus condiciones.
@@ -676,7 +680,6 @@ const SECTIONS: LegalSection[] = [
       <p>
         Para cualquier consulta sobre estos Términos escribinos a{" "}
         <LegalLink href={`mailto:${contactEmail}`}>{contactEmail}</LegalLink>.
-        Domicilio legal: {address}.
       </p>
     ),
   },

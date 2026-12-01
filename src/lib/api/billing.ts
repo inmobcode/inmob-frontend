@@ -14,8 +14,11 @@ export interface PaddleCheckout extends PaddleConfig {
   transactionId: string;
 }
 
+export type PlanFeature = "import" | "reports" | "reviews" | "siteDesign";
+export type PlanResource = "users" | "properties";
+
 export interface BillingStatus {
-  /** "trial" is the free week: full access except the data-migration tool. */
+  /** "trial" is the 14 free days, with some features locked and some limits. */
   plan: "trial" | "pro";
   status: "INCOMPLETE" | "TRIALING" | "ACTIVE" | "PAST_DUE" | "CANCELED";
   /** ISO date, UTC. */
@@ -25,7 +28,15 @@ export interface BillingStatus {
   paddle: PaddleConfig | null;
   /** false once the agency has used its free trial (or its card already started another one). */
   trialAvailable: boolean;
-  features: { import: boolean };
+  features: Record<PlanFeature, boolean>;
+  /** The most the plan allows; null means no limit. */
+  limits: Record<PlanResource, number | null>;
+  usage: Record<PlanResource, number>;
+}
+
+/** Ends the free trial now and starts Pro, charging the card. */
+export function upgradeTrial(token: string) {
+  return apiFetch<BillingStatus>("/api/billing/upgrade", { method: "POST", token });
 }
 
 export function getBillingStatus(token: string) {

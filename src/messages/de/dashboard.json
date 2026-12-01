@@ -154,7 +154,13 @@
         "paymentFailed": "Wir konnten Ihr Abonnement nicht abbuchen",
         "paymentFailedBody": "Aktualisieren Sie Ihre Karte in den Einstellungen, um den Zugriff nicht zu verlieren.",
         "client": "Ihnen wurde ein Kunde zugewiesen",
-        "review": "{name} hat eine Bewertung mit {rating} Sternen abgegeben"
+        "review": "{name} hat eine Bewertung mit {rating} Sternen abgegeben",
+        "importFailed": "Automatischer Import fehlgeschlagen",
+        "importFailedBody": "Der Feed von {source} konnte nicht synchronisiert werden. Prüfe die URL.",
+        "importPartial": "Automatischer Import mit Fehlern",
+        "importPartialBody": "{count} Zeilen aus dem Feed von {source} wurden nicht importiert.",
+        "importHeld": "Import wartet auf deine Freigabe",
+        "importHeldBody": "{count} Objekte sind nicht mehr im Feed von {source}. Wir haben sie noch nicht in den Papierkorb verschoben."
       }
     }
   }

@@ -4,11 +4,11 @@
       "trial": {
         "name": "Free trial",
         "price": "14 dana besplatno",
-        "tagline": "Isprobajte cijeli Tivvu dva tjedna.",
+        "tagline": "Isprobajte Tivvu dva tjedna.",
         "features": {
-          "f1": "14 dana punog pristupa Tivvuu",
-          "f2": "Neograničeno nekretnina, tim, rezervacija, naplata i uređivač web-stranice",
-          "f3": "Bez alata za migraciju podataka",
+          "f1": "14 dana za isprobavanje Tivva",
+          "f2": "Do 2 korisnika i 20 nekretnina",
+          "f3": "Bez izvještaja, recenzija, naprednog dizajna stranice i migracije podataka",
           "f4": "Zatim počinje paket Pro (29,99 USD/mjesečno); otkažite kad god želite"
         },
         "cta": "Započnite besplatno probno razdoblje"
@@ -23,7 +23,8 @@
           "f2": "Rezervacije, dostupnost i sezonske cijene",
           "f3": "Naplate i izvod za vlasnika",
           "f4": "Potpuni uređivač stranice: 5 predložaka, 8 fontova i 6 vrsta blokova",
-          "f5": "Zadaci, obavijesti i uloge u timu"
+          "f5": "Zadaci, obavijesti i uloge u timu",
+          "f6": "Izvještaji, recenzije i migracija podataka"
         },
         "cta": "Odaberite Pro"
       },
@@ -59,7 +60,7 @@
       },
       "users": {
         "q": "Koliko korisnika mogu imati?",
-        "a": "Nema ograničenja: u besplatnom probnom razdoblju, u paketu Pro i u paketu Enterprise dovedite cijeli tim."
+        "a": "U besplatnom probnom razdoblju do 2. U paketima Pro i Enterprise nema ograničenja: dovedite cijeli tim."
       },
       "site": {
         "q": "Mogu li prilagoditi web-stranicu svoje agencije?",

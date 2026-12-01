@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { PlanUsage } from "@/components/billing/upgrade";
 import { FilterMenu } from "@/components/filter-menu";
 import { ViewSwitch, type ViewMode } from "@/components/properties/view-switch";
 import { HelpHint, HelpLink } from "@/components/docs/help-link";
@@ -194,6 +195,8 @@ export default function TeamPage() {
           </div>
         </div>
       )}
+
+      <PlanUsage resource="users" listed={data?.length} />
 
       {error && (
         <div className="flex flex-col items-start gap-4 rounded-2xl bg-card p-6 ring-1 ring-foreground/5">

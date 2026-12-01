@@ -4,7 +4,7 @@
       "trial": {
         "name": "Free trial",
         "price": "14 días gratis",
-        "description": "Acceso completo a Tivvu durante dos semanas, sin la herramienta de migración de datos.",
+        "description": "14 días con hasta 2 usuarios y 20 propiedades. Sin reportes, reseñas, diseño avanzado del sitio ni migración de datos.",
         "then": "Después empieza el plan Pro (USD 29,99/mes).",
         "unavailable": "Ya usaste la prueba gratis."
       },
@@ -60,6 +60,39 @@
       "trialEnds": "La prueba gratis termina el {date} y ahí empieza el plan Pro.",
       "manage": "Administrar suscripción",
       "failed": "No pudimos abrir el portal de facturación."
+    },
+    "upgrade": {
+      "button": "Pasar a Pro",
+      "confirmTitle": "¿Pasar a Pro ahora?",
+      "confirmText": "La prueba gratis termina ahora y se cobran USD 29,99 por mes a tu tarjeta.",
+      "confirm": "Pasar a Pro y pagar",
+      "done": "Ya estás en Pro.",
+      "failed": "No pudimos pasar a Pro. Probá de nuevo en unos minutos.",
+      "askOwner": "Pedile al dueño de la agencia que pase a Pro.",
+      "reports": {
+        "title": "Los reportes son del plan Pro",
+        "text": "Ingresos, ocupación, conversión y resultados del equipo."
+      },
+      "reviews": {
+        "title": "Las reseñas son del plan Pro",
+        "text": "Pedí reseñas a tus huéspedes y publicalas en tu sitio."
+      },
+      "design": {
+        "title": "Plantillas y tipografías son del plan Pro",
+        "text": "En la prueba gratis tu sitio usa el diseño básico. Podés cambiar el color, la portada y los datos de tu agencia."
+      },
+      "blocks": {
+        "title": "Los bloques son del plan Pro",
+        "text": "Sumá destinos, promociones, destacados y reseñas a la portada de tu sitio."
+      },
+      "users": {
+        "usage": "{used} de {limit} usuarios en la prueba gratis.",
+        "full": "Llegaste al límite."
+      },
+      "properties": {
+        "usage": "{used} de {limit} propiedades en la prueba gratis.",
+        "full": "Llegaste al límite."
+      }
     }
   }
 }

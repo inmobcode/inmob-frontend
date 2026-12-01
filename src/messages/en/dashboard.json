@@ -154,7 +154,13 @@
         "paymentFailed": "We couldn’t charge your subscription",
         "paymentFailedBody": "Update your card in Settings so you don’t lose access.",
         "client": "A client was assigned to you",
-        "review": "{name} left a {rating}-star review"
+        "review": "{name} left a {rating}-star review",
+        "importFailed": "Automatic import failed",
+        "importFailedBody": "We couldn’t sync the {source} feed. Check the URL.",
+        "importPartial": "Automatic import had errors",
+        "importPartialBody": "{count} rows from the {source} feed weren’t imported.",
+        "importHeld": "Import waiting for your approval",
+        "importHeldBody": "{count} properties are no longer in the {source} feed. We haven’t moved them to the trash yet."
       }
     }
   }

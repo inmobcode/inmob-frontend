@@ -65,6 +65,19 @@ export function registerAgency(payload: RegisterAgencyPayload) {
   });
 }
 
+/** Finishes a sign-up started with Google: the ticket stands in for email and password. */
+export function registerWithGoogle(payload: {
+  ticket: string;
+  agencyName: string;
+  name: string;
+  plan: "trial" | "pro";
+}) {
+  return apiFetch<AuthResponse>("/api/auth/oauth/google/register", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
 /** Checks the emailed code; the answer is the session, so this is what opens the dashboard. */
 export function verifyEmail(payload: { email: string; code: string }) {
   return apiFetch<AuthResponse>("/api/auth/email/verify", {

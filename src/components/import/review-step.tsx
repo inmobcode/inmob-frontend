@@ -35,6 +35,9 @@ export function ReviewStep({
   originName,
   publish,
   onPublish,
+  canSync,
+  keepSynced,
+  onKeepSynced,
   archiveMissing,
   onArchiveMissing,
   refreshing,
@@ -48,6 +51,9 @@ export function ReviewStep({
   originName: string;
   publish: boolean;
   onPublish: (value: boolean) => void;
+  canSync: boolean;
+  keepSynced: boolean;
+  onKeepSynced: (value: boolean) => void;
   archiveMissing: boolean;
   onArchiveMissing: (value: boolean) => void;
   /** The preview is being recomputed (the trash switch changed). */
@@ -157,6 +163,15 @@ export function ReviewStep({
             })}
           </p>
         )}
+        {canSync && (
+          <label className="flex items-center justify-between gap-4">
+            <span className="flex flex-col gap-0.5">
+              <span className="text-sm font-medium">{t("keepSynced")}</span>
+              <span className="text-xs text-muted-foreground">{t("keepSyncedHint")}</span>
+            </span>
+            <Switch checked={keepSynced} disabled={applying} onCheckedChange={onKeepSynced} />
+          </label>
+        )}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -243,7 +258,7 @@ export function ReviewStep({
           <Button variant="outline" size="lg" disabled={busy} onClick={onBack}>
             {t("back")}
           </Button>
-          <Button size="lg" disabled={busy || (importableCount === 0 && preview.counts.trash === 0)} onClick={apply}>
+          <Button size="lg" disabled={busy || (importableCount === 0 && preview.counts.trash === 0 && !(canSync && keepSynced))} onClick={apply}>
             {applying && <LoaderCircle className="animate-spin" />}
             {applying ? t("importing") : importableCount > 0 ? t("import", { count: importableCount }) : t("apply")}
           </Button>

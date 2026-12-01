@@ -23,7 +23,9 @@ import {
   sameDraft,
   toDraft,
   toPayload,
+  withoutDesign,
 } from "@/components/portal-editor/draft";
+import { UpgradeNotice } from "@/components/billing/upgrade";
 import {
   AgencyPanel,
   BlocksPanel,
@@ -54,6 +56,7 @@ import { listPublicProperties } from "@/lib/api/properties";
 import { getAccessToken, getAgencySlug, useRequireNonAgent } from "@/lib/auth/session";
 import { compressToWebp } from "@/lib/image-compression";
 import { resolveSite } from "@/lib/site-theme";
+import { useBilling } from "@/lib/use-billing";
 import { cn } from "@/lib/utils";
 
 function requireToken() {
@@ -81,6 +84,7 @@ export default function PortalEditorPage() {
   const router = useRouter();
   const t = useTranslations("portalEditor.page");
   const tc = useTranslations("common");
+  const tUpgrade = useTranslations("billing.upgrade");
   const queryClient = useQueryClient();
   const [tab, setTab] = useState<Tab>("design");
   const [viewport, setViewport] = useState<Viewport>("desktop");
@@ -97,6 +101,9 @@ export default function PortalEditorPage() {
     queryFn: () => listPublicProperties(agency!.slug),
     enabled: Boolean(agency?.slug),
   });
+
+  const { data: billing } = useBilling();
+  const designLocked = billing?.features.siteDesign === false;
 
   const [draft, setDraft] = useState<Draft | null>(null);
   const saved = useMemo(() => (agency ? toDraft(agency.site) : null), [agency]);
@@ -119,7 +126,8 @@ export default function PortalEditorPage() {
     setDraft((current) => (current ? { ...current, [key]: value } : current));
 
   const saveMutation = useMutation({
-    mutationFn: (next: Draft) => updateSite(requireToken(), toPayload(next)),
+    mutationFn: (next: Draft) =>
+      updateSite(requireToken(), designLocked ? withoutDesign(toPayload(next)) : toPayload(next)),
     onSuccess: (updated) => {
       queryClient.setQueryData(["agency"], updated);
       setDraft(toDraft(updated.site));
@@ -311,7 +319,13 @@ export default function PortalEditorPage() {
               className="flex min-h-0 flex-1 flex-col gap-10 overflow-y-auto px-6 py-8"
             >
               {tab === "design" && (
-                <DesignPanel draft={draft} set={set} viewport={viewport} onViewportChange={setViewport} />
+                <DesignPanel
+                  draft={draft}
+                  set={set}
+                  viewport={viewport}
+                  onViewportChange={setViewport}
+                  locked={designLocked}
+                />
               )}
               {tab === "cover" && (
                 <CoverPanel
@@ -322,9 +336,12 @@ export default function PortalEditorPage() {
                   properties={properties}
                 />
               )}
-              {tab === "blocks" && (
-                <BlocksPanel draft={draft} set={set} properties={properties} />
-              )}
+              {tab === "blocks" &&
+                (designLocked ? (
+                  <UpgradeNotice title={tUpgrade("blocks.title")} text={tUpgrade("blocks.text")} />
+                ) : (
+                  <BlocksPanel draft={draft} set={set} properties={properties} />
+                ))}
               {tab === "agency" && <AgencyPanel draft={draft} set={set} />}
             </div>
           </aside>

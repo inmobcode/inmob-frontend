@@ -8,6 +8,7 @@ import {
   ChartColumn,
   Globe,
   Inbox,
+  Lock,
   Menu,
   MessageSquareQuote,
   PanelLeftClose,
@@ -32,6 +33,7 @@ import { NotificationBell } from "@/components/dashboard/notification-bell";
 import { UserMenu } from "@/components/dashboard/user-menu";
 import { Button } from "@/components/ui/button";
 import { useSessionUser } from "@/lib/auth/session";
+import { useBilling } from "@/lib/use-billing";
 import {
   Tooltip,
   TooltipContent,
@@ -151,6 +153,7 @@ function NavLink({
   collapsed,
   onNavigate,
   badge = 0,
+  locked = false,
 }: {
   item: NavItem;
   active: boolean;
@@ -158,6 +161,8 @@ function NavLink({
   onNavigate?: () => void;
   /** A count of new things behind this link (unread inquiries). */
   badge?: number;
+  /** The agency's plan doesn't include it; the page explains how to get it. */
+  locked?: boolean;
 }) {
   const t = useTranslations("dashboard.nav");
   const name = t(item.label);
@@ -217,6 +222,7 @@ function NavLink({
           >
             {name}
           </span>
+          {locked && !collapsed && <Lock aria-hidden className="ml-auto size-3.5 opacity-60" />}
           {badge > 0 && !collapsed && (
             <span
               aria-hidden
@@ -253,6 +259,7 @@ function SidebarNav({
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const placed = useRef(false);
 
+  const { data: billing } = useBilling();
   const agencySlug = useAgencySlug();
   const navItems = agencySlug ? navItemsFor(agencySlug, user?.role) : [];
   const entered = useRef(false);
@@ -346,6 +353,9 @@ function SidebarNav({
             collapsed={collapsed}
             onNavigate={onNavigate}
             badge={item.href.endsWith("/inquiries") ? (unread?.count ?? 0) : 0}
+            locked={
+              (item.label === "reports" || item.label === "reviews") && billing?.features[item.label] === false
+            }
           />
         </Fragment>
       ))}

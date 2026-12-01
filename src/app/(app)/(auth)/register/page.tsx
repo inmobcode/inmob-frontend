@@ -23,18 +23,25 @@ import { SocialButtons } from "@/components/auth/social-buttons";
 import { enterpriseContactHref, PlanPicker } from "@/components/billing/plan-picker";
 import { Input } from "@/components/ui/input";
 import { localePath, type Locale } from "@/i18n/config";
-import { registerAgency } from "@/lib/api/auth";
+import { registerAgency, registerWithGoogle } from "@/lib/api/auth";
 import type { PlanChoice } from "@/lib/api/billing";
+import { ApiError } from "@/lib/api/client";
+import { setSession } from "@/lib/auth/session";
+import { continueToPlan } from "@/lib/auth/start-plan";
 
 const LEGAL_LINK =
   "rounded-sm text-ink underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-forest";
 
-const makeSchema = (t: (key: "agencyNameRequired" | "nameRequired" | "emailInvalid" | "passwordLength") => string) =>
+// With Google the email is already known and there's no password to choose.
+const makeSchema = (
+  t: (key: "agencyNameRequired" | "nameRequired" | "emailInvalid" | "passwordLength") => string,
+  withGoogle: boolean,
+) =>
   z.object({
     agencyName: z.string().min(2, t("agencyNameRequired")),
     name: z.string().min(2, t("nameRequired")),
-    email: z.string().email(t("emailInvalid")),
-    password: z.string().min(8, t("passwordLength")),
+    email: withGoogle ? z.string() : z.string().email(t("emailInvalid")),
+    password: withGoogle ? z.string() : z.string().min(8, t("passwordLength")),
   });
 
 type FormValues = z.infer<ReturnType<typeof makeSchema>>;
@@ -54,7 +61,13 @@ export default function RegisterPage() {
   const tBilling = useTranslations("billing");
   const tAuth = useTranslations("auth");
   const locale = useLocale();
-  const schema = useMemo(() => makeSchema((key) => tAuth(`validation.${key}`)), [tAuth]);
+  // Set when Google sent the person here because they don't have an account yet.
+  const [google, setGoogle] = useState<{ ticket: string; email: string } | null>(null);
+  const withGoogle = google !== null;
+  const schema = useMemo(
+    () => makeSchema((key) => tAuth(`validation.${key}`), withGoogle),
+    [tAuth, withGoogle],
+  );
   const passwordHint = tAuth("passwordHint");
   const router = useRouter();
   // Everyone picks a plan before the form: the landing's buttons arrive with ?plan= already chosen.
@@ -67,6 +80,18 @@ export default function RegisterPage() {
   });
   const errors = form.formState.errors;
 
+  // The fragment stays in the address, so reloading the page keeps the Google sign-up.
+  const { setValue } = form;
+  useEffect(() => {
+    const fragment = new URLSearchParams(window.location.hash.slice(1));
+    const ticket = fragment.get("google");
+    const email = fragment.get("email");
+    if (!ticket || !email) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setGoogle({ ticket, email });
+    setValue("name", fragment.get("name") ?? "");
+  }, [setValue]);
+
   // Enterprise is a conversation, not a sign-up.
   useEffect(() => {
     if (requested === "enterprise") router.replace(enterpriseContactHref(locale as Locale));
@@ -75,6 +100,26 @@ export default function RegisterPage() {
   async function onSubmit(values: FormValues) {
     if (!plan) return;
     setServerError(null);
+    if (google) {
+      const { agencyName, name } = values;
+      let auth;
+      try {
+        auth = await registerWithGoogle({ ticket: google.ticket, agencyName, name, plan });
+      } catch (err) {
+        // The ticket ran out: back to the normal form, with the Google button.
+        if (err instanceof ApiError && err.status === 400) {
+          setGoogle(null);
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          setServerError(tAuth("callback.errors.expired"));
+          return;
+        }
+        setServerError(tAuth(`errors.${authErrorKey(err, "register")}`));
+        return;
+      }
+      setSession(auth);
+      await continueToPlan(auth, plan, locale, router);
+      return;
+    }
     try {
       await registerAgency({ ...values, plan });
     } catch (err) {
@@ -123,16 +168,26 @@ export default function RegisterPage() {
         </button>
       </div>
 
-      <SocialButtons signUp />
-
-      <AuthDivider>{tAuth("orEmail")}</AuthDivider>
+      {google ? (
+        <p className="text-sm text-quiet">
+          {t.rich("googleAs", {
+            email: google.email,
+            strong: (chunks) => <strong className="font-semibold text-ink">{chunks}</strong>,
+          })}
+        </p>
+      ) : (
+        <>
+          <SocialButtons signUp plan={plan} />
+          <AuthDivider>{tAuth("orEmail")}</AuthDivider>
+        </>
+      )}
 
       <form
         className="flex flex-col gap-5"
         onSubmit={form.handleSubmit(onSubmit)}
         noValidate
       >
-        {TEXT_FIELDS.map((field) => (
+        {TEXT_FIELDS.filter((field) => !google || field.id !== "email").map((field) => (
           <AuthField
             key={field.id}
             id={field.id}
@@ -149,22 +204,24 @@ export default function RegisterPage() {
             />
           </AuthField>
         ))}
-        <AuthField
-          id="password"
-          label={tAuth("password")}
-          hint={passwordHint}
-          error={errors.password?.message}
-        >
-          <PasswordInput
+        {!google && (
+          <AuthField
             id="password"
-            autoComplete="new-password"
-            {...fieldA11y("password", {
-              hint: passwordHint,
-              error: errors.password?.message,
-            })}
-            {...form.register("password")}
-          />
-        </AuthField>
+            label={tAuth("password")}
+            hint={passwordHint}
+            error={errors.password?.message}
+          >
+            <PasswordInput
+              id="password"
+              autoComplete="new-password"
+              {...fieldA11y("password", {
+                hint: passwordHint,
+                error: errors.password?.message,
+              })}
+              {...form.register("password")}
+            />
+          </AuthField>
+        )}
         <AuthFormError message={serverError} />
         <AuthSubmit
           pending={form.formState.isSubmitting}

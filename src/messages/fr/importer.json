@@ -250,7 +250,9 @@
         "body": "Ce sont ceux qui ne sont plus dans le fichier. Ils ne s’affichent plus sur votre site et vous pouvez les restaurer pendant 30 jours.",
         "action": "Importer et mettre à la corbeille"
       },
-      "changes": "Modifie : {fields}"
+      "changes": "Modifie : {fields}",
+      "keepSynced": "Garder synchronisé",
+      "keepSyncedHint": "Nous relisons l’URL 3 fois par jour. Le contenu du flux remplace les modifications manuelles."
     },
     "done": {
       "title": "Importation terminée",
@@ -304,6 +306,39 @@
       "message": "Message",
       "send": "Envoyer",
       "summary": "Bloqué ? On vous aide"
+    },
+    "sync": {
+      "title": "Synchronisations automatiques",
+      "lead": "Elles sont relues 3 fois par jour.",
+      "paused": "En pause",
+      "lastRun": "Dernière : {date}",
+      "nextRun": "Prochaine : {date}",
+      "neverRun": "Pas encore exécutée.",
+      "summary": "{created} nouveaux · {updated} mis à jour · {unchanged} inchangés · {trashed} à la corbeille · {skipped} ignorés · {failed} en erreur",
+      "showErrors": "Voir les erreurs ({count})",
+      "error": "Ligne {row} (réf. {reference}) : {error}",
+      "held": "{count} biens ne sont plus dans le flux. C’est beaucoup : nous ne les avons pas mis à la corbeille. Vérifiez que le flux est complet avant d’approuver.",
+      "approve": "Approuver et mettre à la corbeille",
+      "approveText": "Le flux est relu et les biens manquants vont à la corbeille. Vous pouvez les restaurer pendant 30 jours.",
+      "syncNow": "Synchroniser",
+      "pause": "Mettre en pause",
+      "resume": "Reprendre",
+      "history": "Historique",
+      "remove": "Retirer",
+      "removeTitle": "Arrêter de synchroniser ce flux ?",
+      "removeText": "Son historique est supprimé. Les biens importés restent tels quels.",
+      "synced": "Flux synchronisé.",
+      "failed": "Échec. Réessayez.",
+      "status": {
+        "OK": "Réussie",
+        "PARTIAL": "Avec erreurs",
+        "HELD": "En attente d’accord",
+        "FAILED": "Échouée"
+      },
+      "trigger": {
+        "AUTO": "Automatique",
+        "MANUAL": "Manuelle"
+      }
     }
   }
 }

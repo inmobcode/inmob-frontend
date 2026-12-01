@@ -250,7 +250,9 @@
         "body": "São os que já não estão no ficheiro. Deixam de aparecer no seu site e pode restaurá-los durante 30 dias.",
         "action": "Importar e mandar para o lixo"
       },
-      "changes": "Muda: {fields}"
+      "changes": "Muda: {fields}",
+      "keepSynced": "Manter sincronizado",
+      "keepSyncedHint": "Voltamos a ler o URL 3 vezes por dia. O que vier no feed substitui as alterações feitas à mão."
     },
     "done": {
       "title": "Importação concluída",
@@ -304,6 +306,39 @@
       "message": "Mensagem",
       "send": "Enviar",
       "summary": "Ficou preso? Nós ajudamos"
+    },
+    "sync": {
+      "title": "Sincronizações automáticas",
+      "lead": "São lidas novamente 3 vezes por dia.",
+      "paused": "Em pausa",
+      "lastRun": "Última: {date}",
+      "nextRun": "Próxima: {date}",
+      "neverRun": "Ainda não correu.",
+      "summary": "{created} novos · {updated} atualizados · {unchanged} sem alterações · {trashed} para o lixo · {skipped} ignorados · {failed} com erro",
+      "showErrors": "Ver erros ({count})",
+      "error": "Linha {row} (ref. {reference}): {error}",
+      "held": "{count} imóveis já não estão no feed. São muitos, por isso não os enviámos para o lixo. Verifique se o feed está completo antes de aprovar.",
+      "approve": "Aprovar e enviar para o lixo",
+      "approveText": "O feed é lido novamente e os imóveis em falta vão para o lixo. Pode restaurá-los durante 30 dias.",
+      "syncNow": "Sincronizar agora",
+      "pause": "Pausar",
+      "resume": "Retomar",
+      "history": "Histórico",
+      "remove": "Remover",
+      "removeTitle": "Deixar de sincronizar este feed?",
+      "removeText": "O histórico é apagado. Os imóveis que trouxe ficam como estão.",
+      "synced": "Feed sincronizado.",
+      "failed": "Não foi possível. Tente novamente.",
+      "status": {
+        "OK": "Concluída",
+        "PARTIAL": "Com erros",
+        "HELD": "Aguarda aprovação",
+        "FAILED": "Falhou"
+      },
+      "trigger": {
+        "AUTO": "Automática",
+        "MANUAL": "Manual"
+      }
     }
   }
 }

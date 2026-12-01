@@ -250,7 +250,9 @@
         "body": "Es sind die, die nicht mehr in der Datei stehen. Sie erscheinen nicht mehr auf Ihrer Website und lassen sich 30 Tage lang wiederherstellen.",
         "action": "Importieren und in den Papierkorb verschieben"
       },
-      "changes": "Ändert: {fields}"
+      "changes": "Ändert: {fields}",
+      "keepSynced": "Synchron halten",
+      "keepSyncedHint": "Wir lesen die URL 3-mal täglich neu. Der Feed überschreibt manuelle Änderungen."
     },
     "done": {
       "title": "Import abgeschlossen",
@@ -304,6 +306,39 @@
       "message": "Nachricht",
       "send": "Senden",
       "summary": "Kommen Sie nicht weiter? Wir helfen"
+    },
+    "sync": {
+      "title": "Automatische Synchronisierungen",
+      "lead": "Sie werden 3-mal täglich neu gelesen.",
+      "paused": "Pausiert",
+      "lastRun": "Zuletzt: {date}",
+      "nextRun": "Nächste: {date}",
+      "neverRun": "Noch nicht gelaufen.",
+      "summary": "{created} neu · {updated} aktualisiert · {unchanged} unverändert · {trashed} in den Papierkorb · {skipped} übersprungen · {failed} mit Fehler",
+      "showErrors": "Fehler anzeigen ({count})",
+      "error": "Zeile {row} (Ref. {reference}): {error}",
+      "held": "{count} Objekte sind nicht mehr im Feed. Das sind viele, daher haben wir sie nicht in den Papierkorb verschoben. Prüfe vor der Freigabe, ob der Feed vollständig ist.",
+      "approve": "Freigeben und in den Papierkorb",
+      "approveText": "Der Feed wird neu gelesen und fehlende Objekte kommen in den Papierkorb. Du kannst sie 30 Tage lang wiederherstellen.",
+      "syncNow": "Jetzt synchronisieren",
+      "pause": "Pausieren",
+      "resume": "Fortsetzen",
+      "history": "Verlauf",
+      "remove": "Entfernen",
+      "removeTitle": "Diesen Feed nicht mehr synchronisieren?",
+      "removeText": "Der Verlauf wird gelöscht. Die importierten Objekte bleiben unverändert.",
+      "synced": "Feed synchronisiert.",
+      "failed": "Das hat nicht geklappt. Versuch es noch einmal.",
+      "status": {
+        "OK": "Erfolgreich",
+        "PARTIAL": "Mit Fehlern",
+        "HELD": "Wartet auf Freigabe",
+        "FAILED": "Fehlgeschlagen"
+      },
+      "trigger": {
+        "AUTO": "Automatisch",
+        "MANUAL": "Manuell"
+      }
     }
   }
 }

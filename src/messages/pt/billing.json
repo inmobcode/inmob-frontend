@@ -4,7 +4,7 @@
       "trial": {
         "name": "Free trial",
         "price": "14 dias grátis",
-        "description": "Acesso completo ao Tivvu durante duas semanas, sem a ferramenta de migração de dados.",
+        "description": "14 dias com até 2 utilizadores e 20 imóveis. Sem relatórios, avaliações, design avançado do site nem migração de dados.",
         "then": "Depois começa o plano Pro (USD 29,99/mês).",
         "unavailable": "Já utilizou o teste gratuito."
       },
@@ -60,6 +60,39 @@
       "trialEnds": "O teste gratuito termina a {date} e nessa altura começa o plano Pro.",
       "manage": "Gerir subscrição",
       "failed": "Não foi possível abrir o portal de faturação."
+    },
+    "upgrade": {
+      "button": "Mudar para Pro",
+      "confirmTitle": "Mudar para Pro agora?",
+      "confirmText": "O teste gratuito termina agora e o seu cartão é cobrado em USD 29,99 por mês.",
+      "confirm": "Mudar e pagar",
+      "done": "Já está no Pro.",
+      "failed": "Não foi possível mudar para Pro. Tente novamente dentro de alguns minutos.",
+      "askOwner": "Peça ao proprietário da agência para mudar para Pro.",
+      "reports": {
+        "title": "Os relatórios são do plano Pro",
+        "text": "Receitas, ocupação, conversão e resultados da equipa."
+      },
+      "reviews": {
+        "title": "As avaliações são do plano Pro",
+        "text": "Peça avaliações aos seus hóspedes e publique-as no seu site."
+      },
+      "design": {
+        "title": "Modelos e tipografias são do plano Pro",
+        "text": "No teste gratuito o seu site usa o design básico. Pode alterar a cor, a capa e os dados da agência."
+      },
+      "blocks": {
+        "title": "Os blocos são do plano Pro",
+        "text": "Adicione destinos, promoções, destaques e avaliações à página inicial do seu site."
+      },
+      "users": {
+        "usage": "{used} de {limit} utilizadores no teste gratuito.",
+        "full": "Atingiu o limite."
+      },
+      "properties": {
+        "usage": "{used} de {limit} imóveis no teste gratuito.",
+        "full": "Atingiu o limite."
+      }
     }
   }
 }

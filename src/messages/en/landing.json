@@ -4,11 +4,11 @@
       "trial": {
         "name": "Free trial",
         "price": "14 days free",
-        "tagline": "Try all of Tivvu for two weeks.",
+        "tagline": "Try Tivvu for two weeks.",
         "features": {
-          "f1": "14 days of full access to Tivvu",
-          "f2": "Unlimited properties, team, bookings, payments and site editor",
-          "f3": "Without the data migration tool",
+          "f1": "14 days to try Tivvu",
+          "f2": "Up to 2 users and 20 properties",
+          "f3": "No reports, reviews, advanced site design or data migration",
           "f4": "Then the Pro plan starts (USD 29.99/month); cancel any time"
         },
         "cta": "Start free trial"
@@ -23,7 +23,8 @@
           "f2": "Bookings, availability and seasonal rates",
           "f3": "Payments and owner statements",
           "f4": "Full website editor: 5 templates, 8 typefaces and 6 block types",
-          "f5": "Tasks, notifications and team roles"
+          "f5": "Tasks, notifications and team roles",
+          "f6": "Reports, reviews and data migration"
         },
         "cta": "Choose Pro"
       },
@@ -59,7 +60,7 @@
       },
       "users": {
         "q": "How many users can I have?",
-        "a": "There is no limit: on the free trial, Pro and Enterprise you can bring your whole team."
+        "a": "Up to 2 on the free trial. Pro and Enterprise have no limit: bring your whole team."
       },
       "site": {
         "q": "Can I customise my agency's website?",

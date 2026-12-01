@@ -7,6 +7,7 @@ import { useParams } from "next/navigation";
 import { toast } from "sonner";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { PlanUsage } from "@/components/billing/upgrade";
 import { ImportLink } from "@/components/import/import-link";
 import { OnboardingChecklist } from "@/components/welcome/onboarding-checklist";
 import { PropertiesEmpty } from "@/components/properties/properties-empty";
@@ -337,6 +338,8 @@ export default function PropertiesPage() {
       <h1 className="sr-only">{t("title")}</h1>
 
       <OnboardingChecklist />
+
+      <PlanUsage resource="properties" listed={data?.length} />
 
       {/* Compact bar: zero height, so it never moves the page, and hidden until the toolbar is gone. */}
       {hasToolbar && (

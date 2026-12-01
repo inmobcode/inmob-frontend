@@ -4,7 +4,7 @@
       "trial": {
         "name": "Free trial",
         "price": "14 dana besplatno",
-        "description": "Puni pristup Tivvuu dva tjedna, bez alata za migraciju podataka.",
+        "description": "14 dana s najviše 2 korisnika i 20 nekretnina. Bez izvještaja, recenzija, naprednog dizajna stranice i migracije podataka.",
         "then": "Zatim počinje paket Pro (29,99 USD/mjesečno).",
         "unavailable": "Već ste iskoristili besplatno probno razdoblje."
       },
@@ -60,6 +60,39 @@
       "trialEnds": "Besplatno probno razdoblje završava {date}, a tada počinje paket Pro.",
       "manage": "Upravljaj pretplatom",
       "failed": "Nismo mogli otvoriti portal za naplatu."
+    },
+    "upgrade": {
+      "button": "Prijeđi na Pro",
+      "confirmTitle": "Prijeći na Pro sada?",
+      "confirmText": "Besplatno probno razdoblje završava sada i vaša se kartica tereti 29,99 USD mjesečno.",
+      "confirm": "Prijeđi i plati",
+      "done": "Sada ste na Pro paketu.",
+      "failed": "Prijelaz na Pro nije uspio. Pokušajte ponovno za nekoliko minuta.",
+      "askOwner": "Zamolite vlasnika agencije da prijeđe na Pro.",
+      "reports": {
+        "title": "Izvještaji su dio Pro paketa",
+        "text": "Prihodi, popunjenost, konverzija i rezultati tima."
+      },
+      "reviews": {
+        "title": "Recenzije su dio Pro paketa",
+        "text": "Zatražite recenzije od gostiju i objavite ih na svojoj stranici."
+      },
+      "design": {
+        "title": "Predlošci i fontovi dio su Pro paketa",
+        "text": "U besplatnom probnom razdoblju stranica koristi osnovni dizajn. Možete mijenjati boju, naslovnicu i podatke agencije."
+      },
+      "blocks": {
+        "title": "Blokovi su dio Pro paketa",
+        "text": "Dodajte destinacije, promocije, istaknute nekretnine i recenzije na naslovnu stranicu."
+      },
+      "users": {
+        "usage": "{used} od {limit} korisnika u probnom razdoblju.",
+        "full": "Dosegnuli ste ograničenje."
+      },
+      "properties": {
+        "usage": "{used} od {limit} nekretnina u probnom razdoblju.",
+        "full": "Dosegnuli ste ograničenje."
+      }
     }
   }
 }

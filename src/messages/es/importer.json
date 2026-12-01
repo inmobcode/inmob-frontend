@@ -250,7 +250,9 @@
         "body": "Son las que ya no están en el archivo. Dejan de verse en tu sitio y las podés restaurar durante 30 días.",
         "action": "Importar y mandar a la papelera"
       },
-      "changes": "Cambia: {fields}"
+      "changes": "Cambia: {fields}",
+      "keepSynced": "Mantener sincronizado",
+      "keepSyncedHint": "Volvemos a leer la URL 3 veces al día. Lo que venga en el feed reemplaza los cambios hechos a mano."
     },
     "done": {
       "title": "Importación lista",
@@ -304,6 +306,39 @@
       "message": "Mensaje",
       "send": "Enviar",
       "summary": "¿Te trabás? Te ayudamos"
+    },
+    "sync": {
+      "title": "Sincronizaciones automáticas",
+      "lead": "Se vuelven a leer 3 veces al día.",
+      "paused": "En pausa",
+      "lastRun": "Última: {date}",
+      "nextRun": "Próxima: {date}",
+      "neverRun": "Todavía no corrió.",
+      "summary": "{created} nuevas · {updated} actualizadas · {unchanged} sin cambios · {trashed} a la papelera · {skipped} omitidas · {failed} con error",
+      "showErrors": "Ver errores ({count})",
+      "error": "Fila {row} (ref. {reference}): {error}",
+      "held": "{count} propiedades ya no están en el feed. Son muchas, así que no las mandamos a la papelera. Revisá que el feed esté completo antes de aprobar.",
+      "approve": "Aprobar y mandar a la papelera",
+      "approveText": "Se vuelve a leer el feed y las propiedades que falten van a la papelera. Las podés restaurar durante 30 días.",
+      "syncNow": "Sincronizar ahora",
+      "pause": "Pausar",
+      "resume": "Reanudar",
+      "history": "Historial",
+      "remove": "Quitar",
+      "removeTitle": "¿Dejar de sincronizar este feed?",
+      "removeText": "Se borra su historial. Las propiedades que trajo quedan como están.",
+      "synced": "Feed sincronizado.",
+      "failed": "No se pudo completar. Probá de nuevo.",
+      "status": {
+        "OK": "Correcta",
+        "PARTIAL": "Con errores",
+        "HELD": "Espera aprobación",
+        "FAILED": "Falló"
+      },
+      "trigger": {
+        "AUTO": "Automática",
+        "MANUAL": "Manual"
+      }
     }
   }
 }

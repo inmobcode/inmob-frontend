@@ -4,7 +4,7 @@
       "trial": {
         "name": "Free trial",
         "price": "14 giorni gratis",
-        "description": "Accesso completo a Tivvu per due settimane, senza lo strumento di migrazione dei dati.",
+        "description": "14 giorni con fino a 2 utenti e 20 immobili. Senza report, recensioni, design avanzato del sito né migrazione dei dati.",
         "then": "Poi parte il piano Pro (29,99 USD/mese).",
         "unavailable": "Hai già usato la prova gratuita."
       },
@@ -60,6 +60,39 @@
       "trialEnds": "La prova gratuita termina il {date} e da lì parte il piano Pro.",
       "manage": "Gestisci abbonamento",
       "failed": "Non siamo riusciti ad aprire il portale di fatturazione."
+    },
+    "upgrade": {
+      "button": "Passa a Pro",
+      "confirmTitle": "Passare a Pro adesso?",
+      "confirmText": "La prova gratuita termina ora e sulla tua carta vengono addebitati 29,99 USD al mese.",
+      "confirm": "Passa a Pro e paga",
+      "done": "Ora sei su Pro.",
+      "failed": "Non siamo riusciti a passare a Pro. Riprova tra qualche minuto.",
+      "askOwner": "Chiedi al titolare dell’agenzia di passare a Pro.",
+      "reports": {
+        "title": "I report sono del piano Pro",
+        "text": "Entrate, occupazione, conversione e risultati del team."
+      },
+      "reviews": {
+        "title": "Le recensioni sono del piano Pro",
+        "text": "Chiedi recensioni ai tuoi ospiti e pubblicale sul tuo sito."
+      },
+      "design": {
+        "title": "Modelli e font sono del piano Pro",
+        "text": "Nella prova gratuita il tuo sito usa il design di base. Puoi cambiare colore, copertina e dati dell’agenzia."
+      },
+      "blocks": {
+        "title": "I blocchi sono del piano Pro",
+        "text": "Aggiungi destinazioni, promozioni, immobili in evidenza e recensioni alla home del sito."
+      },
+      "users": {
+        "usage": "{used} di {limit} utenti nella prova gratuita.",
+        "full": "Hai raggiunto il limite."
+      },
+      "properties": {
+        "usage": "{used} di {limit} immobili nella prova gratuita.",
+        "full": "Hai raggiunto il limite."
+      }
     }
   }
 }

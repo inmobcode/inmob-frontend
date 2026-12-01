@@ -5,7 +5,7 @@ import {
 } from "@/components/legal/legal-document";
 import { LEGAL_ENTITY } from "@/lib/legal";
 
-const { name, taxId, address, jurisdiction, contactEmail } = LEGAL_ENTITY;
+const { jurisdiction, contactEmail } = LEGAL_ENTITY;
 
 const SUMMARY = [
   "A Tivvu é uma ferramenta para a sua agência gerir imóveis, clientes, ofertas e reservas, e publicar o seu próprio site. Não somos parte nas operações que faz com os seus clientes.",
@@ -26,7 +26,7 @@ const SECTIONS: LegalSection[] = [
           Estes Termos e condições (os «Termos») regulam o acesso e a utilização
           da Tivvu, o sistema de gestão para agências imobiliárias disponível em
           tivvu.app e nos seus subdomínios (o «Serviço»). O Serviço é prestado
-          por {name}, CUIT {taxId}, com morada em {address} («Tivvu», «nós»).
+          pela Tivvu («nós»).
         </p>
         <p>
           Os Termos formam, juntamente com a{" "}
@@ -82,7 +82,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          Ao criar uma conta, entrar com Google ou Apple, ou usar o Serviço,
+          Ao criar uma conta, entrar com Google ou usar o Serviço,
           aceita estes Termos. Se não concordar, não use o Serviço.
         </p>
         <p>
@@ -282,14 +282,20 @@ const SECTIONS: LegalSection[] = [
         </p>
         <ul>
           <li>
-            Teste gratuito. Dura 14 dias e dá acesso completo ao Serviço, exceto
-            a ferramenta de migração de dados (importação de imóveis), que não
-            está incluída. Para o iniciar é preciso registar um cartão; não é
-            cobrado nada durante o teste. Quando os 14 dias terminam, o plano Pro
-            começa automaticamente e o seu primeiro período é cobrado, a menos
-            que a Agência cancele antes de o teste terminar. O teste gratuito é
-            oferecido uma única vez por Agência e por cartão; se um cartão já
-            tiver sido usado noutro teste, podemos cancelar o novo sem cobrança.
+            Teste gratuito. Dura 14 dias e permite até 2
+            utilizadores e 20 imóveis. Não inclui os relatórios, as
+            avaliações, os modelos, tipografias e blocos do site,
+            nem a ferramenta de migração de dados (importação de
+            imóveis). A Agência pode mudar para Pro antes de
+            terminar, sendo o primeiro período cobrado nesse
+            momento. Para o iniciar é preciso registar um cartão;
+            não é cobrado nada durante o teste. Quando os 14 dias
+            terminam, o plano Pro começa automaticamente e o seu
+            primeiro período é cobrado, a menos que a Agência
+            cancele antes de o teste terminar. O teste gratuito é
+            oferecido uma única vez por Agência e por cartão; se um
+            cartão já tiver sido usado noutro teste, podemos
+            cancelar o novo sem cobrança.
           </li>
           <li>
             Plano Pro. É faturado antecipadamente, todos os meses, ao preço
@@ -488,11 +494,11 @@ const SECTIONS: LegalSection[] = [
     id: "terceros",
     title: "Serviços de terceiros",
     brief:
-      "Google, Apple e os calendários externos regem-se pelas suas próprias condições, e não respondemos por eles.",
+      "Google e os calendários externos regem-se pelas suas próprias condições, e não respondemos por eles.",
     content: (
       <p>
         O Serviço integra-se com serviços de terceiros, como o início de sessão
-        com Google ou Apple, ou a sincronização de calendários de plataformas de
+        com Google ou a sincronização de calendários de plataformas de
         arrendamento. Esses serviços regem-se pelos seus próprios termos e
         políticas, e a Tivvu não responde pelo seu funcionamento nem pelas
         alterações que façam às suas condições.
@@ -665,7 +671,6 @@ const SECTIONS: LegalSection[] = [
       <p>
         Para qualquer questão sobre estes Termos escreva-nos para{" "}
         <LegalLink href={`mailto:${contactEmail}`}>{contactEmail}</LegalLink>.
-        Sede: {address}.
       </p>
     ),
   },

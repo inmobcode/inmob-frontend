@@ -5,7 +5,7 @@ import {
 } from "@/components/legal/legal-document";
 import { LEGAL_ENTITY } from "@/lib/legal";
 
-const { name, taxId, address, jurisdiction, contactEmail } = LEGAL_ENTITY;
+const { jurisdiction, contactEmail } = LEGAL_ENTITY;
 
 const SUMMARY = [
   "Tivvu ist ein Werkzeug, mit dem Ihre Agentur Objekte, Kunden, Angebote und Buchungen verwaltet und eine eigene Website veröffentlicht. Wir sind nicht Partei der Geschäfte, die Sie mit Ihren Kunden abschließen.",
@@ -26,8 +26,7 @@ const SECTIONS: LegalSection[] = [
           Diese Allgemeinen Geschäftsbedingungen (die „Bedingungen“) regeln den
           Zugang zu und die Nutzung von Tivvu, dem Verwaltungssystem für
           Immobilienagenturen unter tivvu.app und seinen Subdomains (der
-          „Dienst“). Der Dienst wird erbracht von {name}, Steuernummer (CUIT){" "}
-          {taxId}, mit Sitz in {address} („Tivvu“, „wir“).
+          „Dienst“). Der Dienst wird von Tivvu („wir“) erbracht.
         </p>
         <p>
           Die Bedingungen bilden zusammen mit der{" "}
@@ -83,7 +82,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          Indem Sie ein Konto anlegen, sich mit Google oder Apple anmelden oder
+          Indem Sie ein Konto anlegen, sich mit Google anmelden oder
           den Dienst nutzen, akzeptieren Sie diese Bedingungen. Wenn Sie nicht
           einverstanden sind, nutzen Sie den Dienst nicht.
         </p>
@@ -290,15 +289,20 @@ const SECTIONS: LegalSection[] = [
         </p>
         <ul>
           <li>
-            Kostenlose Testphase. Sie dauert 14 Tage und bietet vollen Zugriff
-            auf den Dienst, mit Ausnahme des Tools zur Datenmigration (Import
-            von Objekten), das nicht enthalten ist. Zum Start muss eine Karte
-            hinterlegt werden; während der Testphase wird nichts abgebucht. Nach
-            Ablauf der 14 Tage startet der Pro-Tarif automatisch und der erste
-            Zeitraum wird abgerechnet, es sei denn, die Agentur kündigt vor Ende
-            der Testphase. Die kostenlose Testphase wird nur einmal pro Agentur
-            und pro Karte angeboten; wurde eine Karte bereits für eine andere
-            Testphase verwendet, können wir die neue ohne Berechnung beenden.
+            Kostenlose Testphase. Sie dauert 14 Tage und erlaubt bis
+            zu 2 Nutzer und 20 Objekte. Nicht enthalten sind
+            Berichte, Bewertungen, die Vorlagen, Schriften und
+            Blöcke der Website sowie das Tool zur Datenmigration
+            (Import von Objekten). Die Agentur kann vor Ablauf zu
+            Pro wechseln; der erste Zeitraum wird dann abgerechnet.
+            Zum Start muss eine Karte hinterlegt werden; während der
+            Testphase wird nichts abgebucht. Nach Ablauf der 14 Tage
+            startet der Pro-Tarif automatisch und der erste Zeitraum
+            wird abgerechnet, es sei denn, die Agentur kündigt vor
+            Ende der Testphase. Die kostenlose Testphase wird nur
+            einmal pro Agentur und pro Karte angeboten; wurde eine
+            Karte bereits für eine andere Testphase verwendet,
+            können wir die neue ohne Berechnung beenden.
           </li>
           <li>
             Pro-Tarif. Er wird monatlich im Voraus zu dem auf tivvu.app
@@ -503,11 +507,11 @@ const SECTIONS: LegalSection[] = [
     id: "terceros",
     title: "Dienste Dritter",
     brief:
-      "Google, Apple und externe Kalender unterliegen ihren eigenen Bedingungen, und wir haften nicht für sie.",
+      "Google und externe Kalender unterliegen ihren eigenen Bedingungen, und wir haften nicht für sie.",
     content: (
       <p>
         Der Dienst ist mit Diensten Dritter verbunden, etwa der Anmeldung mit
-        Google oder Apple oder der Synchronisierung von Kalendern von
+        Google oder der Synchronisierung von Kalendern von
         Vermietungsplattformen. Diese Dienste unterliegen ihren eigenen
         Bedingungen und Richtlinien, und Tivvu haftet weder für ihren Betrieb
         noch für Änderungen ihrer Bedingungen.
@@ -682,7 +686,6 @@ const SECTIONS: LegalSection[] = [
       <p>
         Bei Fragen zu diesen Bedingungen schreiben Sie uns an{" "}
         <LegalLink href={`mailto:${contactEmail}`}>{contactEmail}</LegalLink>.
-        Geschäftssitz: {address}.
       </p>
     ),
   },

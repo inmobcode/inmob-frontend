@@ -4,11 +4,11 @@
       "trial": {
         "name": "Free trial",
         "price": "14 Tage kostenlos",
-        "tagline": "Testen Sie ganz Tivvu zwei Wochen lang.",
+        "tagline": "Teste Tivvu zwei Wochen lang.",
         "features": {
-          "f1": "14 Tage voller Zugriff auf Tivvu",
-          "f2": "Unbegrenzt Objekte, Team, Buchungen, Zahlungen und Website-Editor",
-          "f3": "Ohne das Tool zur Datenmigration",
+          "f1": "14 Tage, um Tivvu zu testen",
+          "f2": "Bis zu 2 Nutzer und 20 Objekte",
+          "f3": "Ohne Berichte, Bewertungen, erweitertes Website-Design und Datenmigration",
           "f4": "Danach startet der Pro-Tarif (29,99 USD/Monat); jederzeit kündbar"
         },
         "cta": "Kostenlos testen"
@@ -23,7 +23,8 @@
           "f2": "Buchungen, Verfügbarkeit und Saisonpreise",
           "f3": "Zahlungen und Eigentümerabrechnung",
           "f4": "Vollständiger Website-Editor: 5 Vorlagen, 8 Schriften und 6 Blocktypen",
-          "f5": "Aufgaben, Benachrichtigungen und Teamrollen"
+          "f5": "Aufgaben, Benachrichtigungen und Teamrollen",
+          "f6": "Berichte, Bewertungen und Datenmigration"
         },
         "cta": "Pro wählen"
       },
@@ -59,7 +60,7 @@
       },
       "users": {
         "q": "Wie viele Benutzer kann ich haben?",
-        "a": "Es gibt keine Begrenzung: In der kostenlosen Testphase, in Pro und in Enterprise holen Sie Ihr ganzes Team dazu."
+        "a": "In der kostenlosen Testphase bis zu 2. In Pro und Enterprise gibt es keine Begrenzung: Holen Sie Ihr ganzes Team dazu."
       },
       "site": {
         "q": "Kann ich die Website meiner Agentur anpassen?",

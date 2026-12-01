@@ -4,7 +4,7 @@
       "trial": {
         "name": "Free trial",
         "price": "14 days free",
-        "description": "Full access to Tivvu for two weeks, without the data migration tool.",
+        "description": "14 days with up to 2 users and 20 properties. No reports, reviews, advanced site design or data migration.",
         "then": "Then the Pro plan starts (USD 29.99/month).",
         "unavailable": "You’ve already used the free trial."
       },
@@ -60,6 +60,39 @@
       "trialEnds": "The free trial ends on {date} and the Pro plan starts then.",
       "manage": "Manage subscription",
       "failed": "We couldn’t open the billing portal."
+    },
+    "upgrade": {
+      "button": "Upgrade to Pro",
+      "confirmTitle": "Upgrade to Pro now?",
+      "confirmText": "The free trial ends now and your card is charged USD 29.99 per month.",
+      "confirm": "Upgrade and pay",
+      "done": "You’re on Pro now.",
+      "failed": "We couldn’t upgrade to Pro. Try again in a few minutes.",
+      "askOwner": "Ask the agency owner to upgrade to Pro.",
+      "reports": {
+        "title": "Reports are part of Pro",
+        "text": "Income, occupancy, conversion and team results."
+      },
+      "reviews": {
+        "title": "Reviews are part of Pro",
+        "text": "Ask your guests for reviews and publish them on your site."
+      },
+      "design": {
+        "title": "Layouts and fonts are part of Pro",
+        "text": "During the free trial your site uses the basic design. You can change the color, the cover and your agency’s details."
+      },
+      "blocks": {
+        "title": "Blocks are part of Pro",
+        "text": "Add destinations, promotions, featured listings and reviews to your site’s home page."
+      },
+      "users": {
+        "usage": "{used} of {limit} users on the free trial.",
+        "full": "You’ve reached the limit."
+      },
+      "properties": {
+        "usage": "{used} of {limit} properties on the free trial.",
+        "full": "You’ve reached the limit."
+      }
     }
   }
 }

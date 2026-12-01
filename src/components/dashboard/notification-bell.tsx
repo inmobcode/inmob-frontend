@@ -11,6 +11,7 @@ import {
   ListChecks,
   TriangleAlert,
   Hourglass,
+  RefreshCw,
   Star,
   UserRound,
   X,
@@ -51,6 +52,7 @@ const ICONS: Record<NotificationType, LucideIcon> = {
   PAYMENT_FAILED: TriangleAlert,
   CLIENT: UserRound,
   REVIEW: Star,
+  IMPORT: RefreshCw,
 };
 
 const FEED_KEY = ["notifications"];
@@ -86,6 +88,11 @@ function useNotificationText() {
         };
       case "PAYMENT_FAILED":
         return { title: t("paymentFailed"), body: t("paymentFailedBody") };
+      case "IMPORT": {
+        const key = p.status === "HELD" ? "importHeld" : p.status === "PARTIAL" ? "importPartial" : "importFailed";
+        const values = { source: p.source ?? "", count: p.count ?? 0 };
+        return { title: t(key), body: t(`${key}Body`, values) };
+      }
       case "CLIENT":
         return { title: t("client"), body: p.name ?? null };
       case "REVIEW":

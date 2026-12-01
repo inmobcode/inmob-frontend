@@ -4,7 +4,7 @@
       "trial": {
         "name": "Free trial",
         "price": "14 Tage kostenlos",
-        "description": "Zwei Wochen voller Zugriff auf Tivvu, ohne das Tool zur Datenmigration.",
+        "description": "14 Tage mit bis zu 2 Nutzern und 20 Objekten. Ohne Berichte, Bewertungen, erweitertes Website-Design und Datenmigration.",
         "then": "Danach startet der Pro-Tarif (29,99 USD/Monat).",
         "unavailable": "Sie haben die kostenlose Testphase bereits genutzt."
       },
@@ -60,6 +60,39 @@
       "trialEnds": "Die kostenlose Testphase endet am {date}, dann startet der Pro-Tarif.",
       "manage": "Abonnement verwalten",
       "failed": "Das Abrechnungsportal konnte nicht geöffnet werden."
+    },
+    "upgrade": {
+      "button": "Zu Pro wechseln",
+      "confirmTitle": "Jetzt zu Pro wechseln?",
+      "confirmText": "Die Testphase endet jetzt und deine Karte wird mit 29,99 USD pro Monat belastet.",
+      "confirm": "Wechseln und bezahlen",
+      "done": "Du nutzt jetzt Pro.",
+      "failed": "Der Wechsel zu Pro hat nicht geklappt. Versuch es in ein paar Minuten noch einmal.",
+      "askOwner": "Bitte die Inhaberin oder den Inhaber der Agentur, zu Pro zu wechseln.",
+      "reports": {
+        "title": "Berichte gehören zu Pro",
+        "text": "Einnahmen, Auslastung, Conversion und Teamergebnisse."
+      },
+      "reviews": {
+        "title": "Bewertungen gehören zu Pro",
+        "text": "Bitte deine Gäste um Bewertungen und veröffentliche sie auf deiner Website."
+      },
+      "design": {
+        "title": "Vorlagen und Schriften gehören zu Pro",
+        "text": "In der Testphase nutzt deine Website das Basisdesign. Farbe, Titelbild und Agenturdaten kannst du ändern."
+      },
+      "blocks": {
+        "title": "Blöcke gehören zu Pro",
+        "text": "Füge der Startseite Reiseziele, Aktionen, Highlights und Bewertungen hinzu."
+      },
+      "users": {
+        "usage": "{used} von {limit} Nutzern in der Testphase.",
+        "full": "Du hast das Limit erreicht."
+      },
+      "properties": {
+        "usage": "{used} von {limit} Objekten in der Testphase.",
+        "full": "Du hast das Limit erreicht."
+      }
     }
   }
 }

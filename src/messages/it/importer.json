@@ -250,7 +250,9 @@
         "body": "Sono quelli che non sono più nel file. Non compaiono più sul tuo sito e puoi ripristinarli per 30 giorni.",
         "action": "Importa e sposta nel cestino"
       },
-      "changes": "Cambia: {fields}"
+      "changes": "Cambia: {fields}",
+      "keepSynced": "Mantieni sincronizzato",
+      "keepSyncedHint": "Rileggiamo l’URL 3 volte al giorno. Il contenuto del feed sostituisce le modifiche fatte a mano."
     },
     "done": {
       "title": "Importazione completata",
@@ -304,6 +306,39 @@
       "message": "Messaggio",
       "send": "Invia",
       "summary": "Bloccato? Ti aiutiamo noi"
+    },
+    "sync": {
+      "title": "Sincronizzazioni automatiche",
+      "lead": "Vengono rilette 3 volte al giorno.",
+      "paused": "In pausa",
+      "lastRun": "Ultima: {date}",
+      "nextRun": "Prossima: {date}",
+      "neverRun": "Non è ancora partita.",
+      "summary": "{created} nuovi · {updated} aggiornati · {unchanged} invariati · {trashed} nel cestino · {skipped} saltati · {failed} con errore",
+      "showErrors": "Vedi errori ({count})",
+      "error": "Riga {row} (rif. {reference}): {error}",
+      "held": "{count} immobili non sono più nel feed. Sono molti, quindi non li abbiamo spostati nel cestino. Controlla che il feed sia completo prima di approvare.",
+      "approve": "Approva e sposta nel cestino",
+      "approveText": "Il feed viene riletto e gli immobili mancanti vanno nel cestino. Puoi ripristinarli per 30 giorni.",
+      "syncNow": "Sincronizza ora",
+      "pause": "Metti in pausa",
+      "resume": "Riprendi",
+      "history": "Cronologia",
+      "remove": "Rimuovi",
+      "removeTitle": "Smettere di sincronizzare questo feed?",
+      "removeText": "La cronologia viene eliminata. Gli immobili importati restano come sono.",
+      "synced": "Feed sincronizzato.",
+      "failed": "Non è riuscito. Riprova.",
+      "status": {
+        "OK": "Riuscita",
+        "PARTIAL": "Con errori",
+        "HELD": "In attesa di approvazione",
+        "FAILED": "Fallita"
+      },
+      "trigger": {
+        "AUTO": "Automatica",
+        "MANUAL": "Manuale"
+      }
     }
   }
 }

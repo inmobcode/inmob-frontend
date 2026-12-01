@@ -22,6 +22,8 @@ export interface ImportInput {
   mapping?: Record<string, string | null>;
   archiveMissing?: boolean;
   publish?: boolean;
+  /** Keep reading the URL several times a day. */
+  keepSynced?: boolean;
 }
 
 export interface ImportTableInfo {
@@ -65,6 +67,7 @@ function toForm(input: ImportInput): FormData {
   if (input.mapping) form.set("mapping", JSON.stringify(input.mapping));
   if (input.archiveMissing) form.set("archiveMissing", "true");
   if (input.publish) form.set("publish", "true");
+  if (input.keepSynced) form.set("keepSynced", "true");
   return form;
 }
 
@@ -78,4 +81,53 @@ export function previewImport(token: string, input: ImportInput) {
 
 export function applyImport(token: string, input: ImportInput) {
   return apiFetch<ImportResult>("/api/imports/apply", { token, method: "POST", body: toForm(input) });
+}
+
+export interface FeedRun {
+  id: string;
+  trigger: "AUTO" | "MANUAL";
+  /** HELD: too many removals, waiting for approval. */
+  status: "OK" | "PARTIAL" | "HELD" | "FAILED";
+  counts: (ImportPreview["counts"] & { held: number }) | null;
+  errors: { row: number; externalId?: string | null; error: string }[];
+  /** Why it failed. */
+  message: string | null;
+  createdAt: string;
+}
+
+/** A URL kept in sync. */
+export interface ImportFeed {
+  id: string;
+  url: string;
+  source: string;
+  publish: boolean;
+  archiveMissing: boolean;
+  active: boolean;
+  lastRunAt: string | null;
+  nextRunAt: string | null;
+  lastRun: FeedRun | null;
+}
+
+export function listFeeds(token: string) {
+  return apiFetch<ImportFeed[]>("/api/imports/feeds", { token });
+}
+
+export function listFeedRuns(token: string, id: string) {
+  return apiFetch<FeedRun[]>(`/api/imports/feeds/${id}/runs`, { token });
+}
+
+export function syncFeed(token: string, id: string, allowRemovals = false) {
+  return apiFetch<FeedRun>(`/api/imports/feeds/${id}/sync`, {
+    token,
+    method: "POST",
+    body: JSON.stringify({ allowRemovals }),
+  });
+}
+
+export function setFeedActive(token: string, id: string, active: boolean) {
+  return apiFetch<ImportFeed>(`/api/imports/feeds/${id}`, { token, method: "PATCH", body: JSON.stringify({ active }) });
+}
+
+export function deleteFeed(token: string, id: string) {
+  return apiFetch<void>(`/api/imports/feeds/${id}`, { token, method: "DELETE" });
 }

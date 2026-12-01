@@ -154,7 +154,13 @@
         "paymentFailed": "No pudimos cobrar tu suscripción",
         "paymentFailedBody": "Actualizá la tarjeta desde Ajustes para no perder el acceso.",
         "client": "Te asignaron un cliente",
-        "review": "{name} dejó una reseña de {rating} estrellas"
+        "review": "{name} dejó una reseña de {rating} estrellas",
+        "importFailed": "La importación automática falló",
+        "importFailedBody": "No pudimos sincronizar el feed de {source}. Revisá la URL.",
+        "importPartial": "La importación automática tuvo errores",
+        "importPartialBody": "{count} filas del feed de {source} no se importaron.",
+        "importHeld": "La importación espera tu aprobación",
+        "importHeldBody": "{count} propiedades ya no están en el feed de {source}. No las mandamos a la papelera todavía."
       }
     }
   }

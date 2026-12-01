@@ -154,7 +154,13 @@
         "paymentFailed": "Nismo mogli naplatiti vašu pretplatu",
         "paymentFailedBody": "Ažurirajte karticu u Postavkama kako ne biste izgubili pristup.",
         "client": "Dodijeljen vam je klijent",
-        "review": "{name} je ostavio/la recenziju s {rating} zvjezdica"
+        "review": "{name} je ostavio/la recenziju s {rating} zvjezdica",
+        "importFailed": "Automatski uvoz nije uspio",
+        "importFailedBody": "Nismo mogli sinkronizirati feed {source}. Provjerite URL.",
+        "importPartial": "Automatski uvoz imao je pogreške",
+        "importPartialBody": "Redaka iz feeda {source} koji nisu uvezeni: {count}.",
+        "importHeld": "Uvoz čeka vaše odobrenje",
+        "importHeldBody": "Nekretnina kojih više nema u feedu {source}: {count}. Još ih nismo premjestili u smeće."
       }
     }
   }

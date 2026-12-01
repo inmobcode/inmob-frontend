@@ -154,7 +154,13 @@
         "paymentFailed": "Não foi possível cobrar a sua subscrição",
         "paymentFailedBody": "Atualize o cartão nas Definições para não perder o acesso.",
         "client": "Foi-lhe atribuído um cliente",
-        "review": "{name} deixou uma avaliação de {rating} estrelas"
+        "review": "{name} deixou uma avaliação de {rating} estrelas",
+        "importFailed": "A importação automática falhou",
+        "importFailedBody": "Não foi possível sincronizar o feed de {source}. Verifique o URL.",
+        "importPartial": "A importação automática teve erros",
+        "importPartialBody": "{count} linhas do feed de {source} não foram importadas.",
+        "importHeld": "A importação aguarda a sua aprovação",
+        "importHeldBody": "{count} imóveis já não estão no feed de {source}. Ainda não os enviámos para o lixo."
       }
     }
   }

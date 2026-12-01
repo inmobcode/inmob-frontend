@@ -250,7 +250,9 @@
         "body": "These are the ones no longer in the file. They stop showing on your site and you can restore them for 30 days.",
         "action": "Import and move to the bin"
       },
-      "changes": "Changes: {fields}"
+      "changes": "Changes: {fields}",
+      "keepSynced": "Keep in sync",
+      "keepSyncedHint": "We read the URL again 3 times a day. What the feed says replaces changes made by hand."
     },
     "done": {
       "title": "Import complete",
@@ -304,6 +306,39 @@
       "message": "Message",
       "send": "Send",
       "summary": "Stuck? We'll help"
+    },
+    "sync": {
+      "title": "Automatic syncs",
+      "lead": "They’re read again 3 times a day.",
+      "paused": "Paused",
+      "lastRun": "Last: {date}",
+      "nextRun": "Next: {date}",
+      "neverRun": "It hasn’t run yet.",
+      "summary": "{created} new · {updated} updated · {unchanged} unchanged · {trashed} to trash · {skipped} skipped · {failed} with errors",
+      "showErrors": "Show errors ({count})",
+      "error": "Row {row} (ref. {reference}): {error}",
+      "held": "{count} properties are no longer in the feed. That’s a lot, so we haven’t moved them to the trash. Check the feed is complete before approving.",
+      "approve": "Approve and move to trash",
+      "approveText": "The feed is read again and the missing properties go to the trash. You can restore them for 30 days.",
+      "syncNow": "Sync now",
+      "pause": "Pause",
+      "resume": "Resume",
+      "history": "History",
+      "remove": "Remove",
+      "removeTitle": "Stop syncing this feed?",
+      "removeText": "Its history is deleted. The properties it brought stay as they are.",
+      "synced": "Feed synced.",
+      "failed": "That didn’t work. Try again.",
+      "status": {
+        "OK": "Successful",
+        "PARTIAL": "With errors",
+        "HELD": "Waiting for approval",
+        "FAILED": "Failed"
+      },
+      "trigger": {
+        "AUTO": "Automatic",
+        "MANUAL": "Manual"
+      }
     }
   }
 }

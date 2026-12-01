@@ -250,7 +250,9 @@
         "body": "To su one kojih više nema u datoteci. Prestaju se prikazivati na stranici, a možete ih vratiti tijekom 30 dana.",
         "action": "Uvezi i premjesti u koš"
       },
-      "changes": "Mijenja: {fields}"
+      "changes": "Mijenja: {fields}",
+      "keepSynced": "Drži sinkronizirano",
+      "keepSyncedHint": "URL ponovno čitamo 3 puta dnevno. Sadržaj feeda zamjenjuje ručne izmjene."
     },
     "done": {
       "title": "Uvoz je gotov",
@@ -304,6 +306,39 @@
       "message": "Poruka",
       "send": "Pošalji",
       "summary": "Zapeli ste? Pomažemo"
+    },
+    "sync": {
+      "title": "Automatske sinkronizacije",
+      "lead": "Ponovno se čitaju 3 puta dnevno.",
+      "paused": "Pauzirano",
+      "lastRun": "Zadnja: {date}",
+      "nextRun": "Sljedeća: {date}",
+      "neverRun": "Još nije pokrenuta.",
+      "summary": "Novo: {created} · ažurirano: {updated} · bez promjena: {unchanged} · u smeće: {trashed} · preskočeno: {skipped} · s pogreškom: {failed}",
+      "showErrors": "Prikaži pogreške ({count})",
+      "error": "Redak {row} (šifra {reference}): {error}",
+      "held": "Nekretnina kojih više nema u feedu: {count}. Puno ih je pa ih nismo premjestili u smeće. Prije odobrenja provjerite je li feed potpun.",
+      "approve": "Odobri i premjesti u smeće",
+      "approveText": "Feed se ponovno čita, a nekretnine koje nedostaju idu u smeće. Možete ih vratiti 30 dana.",
+      "syncNow": "Sinkroniziraj sada",
+      "pause": "Pauziraj",
+      "resume": "Nastavi",
+      "history": "Povijest",
+      "remove": "Ukloni",
+      "removeTitle": "Prestati sinkronizirati ovaj feed?",
+      "removeText": "Povijest se briše. Uvezene nekretnine ostaju kakve jesu.",
+      "synced": "Feed je sinkroniziran.",
+      "failed": "Nije uspjelo. Pokušajte ponovno.",
+      "status": {
+        "OK": "Uspješna",
+        "PARTIAL": "S pogreškama",
+        "HELD": "Čeka odobrenje",
+        "FAILED": "Neuspjela"
+      },
+      "trigger": {
+        "AUTO": "Automatska",
+        "MANUAL": "Ručna"
+      }
     }
   }
 }

@@ -10,7 +10,8 @@ export type NotificationType =
   | "CLIENT"
   | "REVIEW"
   | "TRIAL_ENDING"
-  | "PAYMENT_FAILED";
+  | "PAYMENT_FAILED"
+  | "IMPORT";
 
 export interface AppNotification {
   id: string;
@@ -26,6 +27,10 @@ export interface AppNotification {
 }
 
 export interface NotificationParams {
+  /** An automatic import: how it went, the feed's origin and how many rows or properties. */
+  status?: "FAILED" | "PARTIAL" | "HELD";
+  source?: string;
+  count?: number;
   name?: string;
   message?: string | null;
   who?: string | null;

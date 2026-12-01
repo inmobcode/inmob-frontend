@@ -154,7 +154,13 @@
         "paymentFailed": "Non siamo riusciti ad addebitare il tuo abbonamento",
         "paymentFailedBody": "Aggiorna la carta nelle Impostazioni per non perdere l’accesso.",
         "client": "Ti è stato assegnato un cliente",
-        "review": "{name} ha lasciato una recensione da {rating} stelle"
+        "review": "{name} ha lasciato una recensione da {rating} stelle",
+        "importFailed": "L’importazione automatica non è riuscita",
+        "importFailedBody": "Non siamo riusciti a sincronizzare il feed di {source}. Controlla l’URL.",
+        "importPartial": "L’importazione automatica ha avuto errori",
+        "importPartialBody": "{count} righe del feed di {source} non sono state importate.",
+        "importHeld": "L’importazione attende la tua approvazione",
+        "importHeldBody": "{count} immobili non sono più nel feed di {source}. Non li abbiamo ancora spostati nel cestino."
       }
     }
   }
